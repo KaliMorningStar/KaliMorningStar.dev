@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment | Kali MorningStar</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 80px auto;
+            background: #222;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #32CD32;
+        }
+        
+        .payment-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #ddd;
+            margin-bottom: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: #111;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            border-color: #32CD32;
+            outline: none;
+        }
+        
+        .payment-amount {
+            background: rgba(50, 205, 50, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .test-mode {
+            background: #ffc107;
+            color: black;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .payment-btn {
+            width: 100%;
+            padding: 15px;
+            background: #32CD32;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(50, 205, 50, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><span class="logo-highlight">Kali</span> MorningStar</h1>
+                <p>Secure Payment Processing</p>
+            </div>
+        </div>
+    </nav>
+
+    <div class="payment-container">
+        <h2>Complete Your Booking Payment</h2>
+        
+        <div class="test-mode">
+            ⚠️ TEST MODE - No real charges will be processed
+        </div>
+        
+        <div class="payment-amount">
+            <strong>Amount Due:</strong> $<span id="paymentAmount">0.00</span>
+        </div>
+        
+        <div class="payment-details">
+            <p><strong>Service:</strong> <span id="serviceName">Loading...</span></p>
+            <p><strong>Selected Date:</strong> <span id="selectedDate">Loading...</span></p>
+        </div>
+        
+        <form id="paymentForm" class="payment-form">
+            <!-- Customer Information -->
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" id="cardholderName" placeholder="Name on card" required>
+            </div>
+            
+            <!-- Card Number -->
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" class="form-control" id="cardNumber" 
+                       placeholder="4111 1111 1111 1111" 
+                       pattern="[0-9\s]{13,19}" 
+                       maxlength="19"
+                       required>
+                <small style="color: #aaa;">Test Cards: 4111111111111111 (Visa) or 5424000000000015 (Mastercard)</small>
+            </div>
+            
+            <!-- Expiration & CVV -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label>Expiration Date</label>
+                    <input type="text" class="form-control" id="expirationDate" 
+                           placeholder="MM/YY" 
+                           pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
+                           required>
+                </div>
+                
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="text" class="form-control" id="cvv" 
+                           placeholder="123" 
+                           pattern="[0-9]{3,4}"
+                           maxlength="4"
+                           required>
+                </div>
+            </div>
+            
+            <!-- Email for receipt -->
+            <div class="form-group">
+                <label>Email for Receipt</label>
+                <input type="email" class="form-control" id="receiptEmail" placeholder="your@email.com" required>
+            </div>
+            
+            <!-- Billing Address -->
+            <div class="form-group">
+                <label>Billing Address</label>
+                <input type="text" class="form-control" id="billingAddress" placeholder="123 Main St" required>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="payment-btn" id="submitPayment">
+                Process Payment
+            </button>
+            
+            <!-- Loading Spinner -->
+            <div id="processingSpinner" style="display: none; text-align: center; margin-top: 20px;">
+                <div style="color: #32CD32; font-size: 2rem;">⏳</div>
+                <p>Processing payment...</p>
+            </div>
+            
+            <!-- Test Instructions -->
+            <div style="margin-top: 30px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 5px;">
+                <h4>Test Payment Instructions:</h4>
+                <ul style="margin-left: 20px; color: #aaa;">
+                    <li>Use card number: <code>4111111111111111</code></li>
+                    <li>Any future expiration date</li>
+                    <li>Any 3-digit CVV</li>
+                    <li>No real money will be charged</li>
+                    <li>This is a simulation of the payment flow</li>
+                </ul>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Get booking data from URL parameters
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            const serviceName = urlParams.get('service') || 'Service';
+            const amount = urlParams.get('amount') || '0.00';
+            const selectedDate = urlParams.get('date') || 'Not specified';
+            
+            document.getElementById('serviceName').textContent = serviceName;
+            document.getElementById('paymentAmount').textContent = amount;
+            document.getElementById('selectedDate').textContent = selectedDate;
+        });
+        
+        // Handle form submission
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show processing spinner
+            document.getElementById('processingSpinner').style.display = 'block';
+            document.getElementById('submitPayment').disabled = true;
+            
+            // Simulate payment processing
+            setTimeout(function() {
+                // In a real implementation, this would:
+                // 1. Tokenize card data via Accept.js
+                // 2. Send to your server
+                // 3. Server processes with Authorize.net API
+                // 4. Return success/failure
+                
+                // For now, simulate success
+                alert('Payment processed successfully!\n\nTest transaction completed.\n\nIn production, this would:\n1. Charge the customer\n2. Save booking to your dashboard\n3. Send email confirmation\n4. Block the selected date');
+                
+                // Redirect back to services page
+                window.location.href = 'services.html?payment=success';
+                
+            }, 2000);
+        });
+        
+        // Format card number
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let matches = value.match(/\d{4,16}/g);
+            let match = matches && matches[0] || '';
+            let parts = [];
+            
+            for (let i = 0; i < match.length; i += 4) {
+                parts.push(match.substring(i, i + 4));
+            }
+            
+            if (parts.length) {
+                e.target.value = parts.join(' ');
+            } else {
+                e.target.value = value;
+            }
+        });
+    </script>
+</body>
+</html>

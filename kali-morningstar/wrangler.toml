@@ -1,0 +1,10 @@
+# Pages project config for KaliMorningStar.dev
+# Bindings declared here apply to Pages Functions on the next deployment.
+name = "kalimorningstar"
+pages_build_output_dir = "public"
+compatibility_date = "2024-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kalimorningstar-bookings"
+database_id = "c0b17ef8-719b-42ae-b87e-562f0061bc42"

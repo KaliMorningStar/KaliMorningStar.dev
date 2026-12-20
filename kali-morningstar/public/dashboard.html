@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Kali MorningStar</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/assets/kms.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><span class="logo-highlight">Kali</span> MorningStar</h1>
+                <p>Booking Dashboard</p>
+            </div>
+            <div class="nav-menu">
+                <a href="/index.html">Home</a>
+                <a href="/services.html">Services</a>
+                <a href="/booking.html">Book</a>
+                <a href="/dashboard.html" class="active">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login gate -->
+    <div id="loginView" class="kms-login" hidden>
+        <form id="loginForm" class="kms-login-card">
+            <h2>Dashboard sign in</h2>
+            <p>This area is restricted.</p>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <button type="submit" class="kms-btn kms-btn-primary">Sign in</button>
+            <p id="loginError" class="kms-error" role="alert"></p>
+        </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardView" class="dashboard-container container" hidden>
+        <div class="kms-head">
+            <div>
+                <h1>Booking Dashboard</h1>
+                <p>Manage all scheduled services and view bookings</p>
+            </div>
+            <div class="kms-head-actions">
+                <button class="kms-btn kms-btn-primary" id="exportBtn">
+                    <i class="fas fa-file-export"></i> Export CSV
+                </button>
+                <button class="kms-btn" id="logoutBtn">Sign out</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <div id="totalBookings" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Confirmation</h3>
+                <div id="pendingBookings" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>This Month</h3>
+                <div id="monthBookings" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Booked Revenue</h3>
+                <div id="totalRevenue" class="stat-value">$0.00</div>
+            </div>
+        </div>
+
+        <div class="kms-filters">
+            <input type="search" id="searchInput" placeholder="Search name, email, phone, ID">
+            <select id="statusFilter">
+                <option value="">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+            <input type="date" id="fromFilter" aria-label="From date">
+            <input type="date" id="toFilter" aria-label="To date">
+            <button class="kms-btn" id="clearFilters">Clear</button>
+        </div>
+
+        <h2>All Bookings</h2>
+        <div class="kms-table-wrap">
+            <table id="bookingsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Service</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsBody"></tbody>
+            </table>
+        </div>
+        <p id="tableError" class="kms-error" role="alert"></p>
+    </div>
+
+    <!-- Detail modal -->
+    <div id="modal" class="kms-modal" hidden>
+        <div class="kms-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="kms-modal-head">
+                <h2 id="modalTitle">Booking details</h2>
+                <button class="kms-btn kms-btn-ghost" id="modalClose" aria-label="Close">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/dashboard.js"></script>
+</body>
+</html>
