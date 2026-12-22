@@ -1,0 +1,21 @@
+name = "kali-booking-api"
+main = "cloudflare-worker.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+API_KEY = "kali-booking-system-2024"
+
+[[kv_namespaces]]
+binding = "BOOKINGS_KV"
+id = "YOUR_KV_NAMESPACE_ID"  # Replace with your KV namespace ID
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kali-bookings"
+database_id = "YOUR_D1_DATABASE_ID"  # Replace with your D1 database ID
+
+[triggers]
+crons = ["0 * * * *"]  # Hourly backups
+
+[site]
+bucket = "./public"

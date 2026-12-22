@@ -1,0 +1,152 @@
+/* Kali MorningStar - Complete Style Sheet */
+:root {
+    --lime-green: #32CD32;
+    --red: #DC3545;
+    --black: #000000;
+    --dark-gray: #111;
+    --medium-gray: #222;
+    --light-gray: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--black);
+    color: white;
+    line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+    background: var(--dark-gray);
+    padding: 15px 0;
+    border-bottom: 2px solid var(--lime-green);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    color: white;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.logo-highlight {
+    color: var(--lime-green);
+}
+
+.logo p {
+    color: #aaa;
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--lime-green);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Footer */
+.footer {
+    background: var(--dark-gray);
+    padding: 40px 20px;
+    border-top: 2px solid var(--lime-green);
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-section h3 {
+    color: var(--lime-green);
+    margin-bottom: 15px;
+}
+
+.footer-section p {
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+.copyright {
+    text-align: center;
+    color: #666;
+    padding-top: 20px;
+    border-top: 1px solid var(--light-gray);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--lime-green);
+    color: black;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(50, 205, 50, 0.4);
+}
+
+.btn-red {
+    background: var(--red);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-menu {
+        gap: 15px;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .nav-link {
+        font-size: 0.9rem;
+    }
+}

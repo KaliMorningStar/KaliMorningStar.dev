@@ -3,117 +3,755 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Kali MorningStar</title>
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/assets/kms.css">
+    <title>Dashboard - Kali MorningStar</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <style>
+        .dashboard-page {
+            background: #000;
+            color: white;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #32CD32;
+        }
+        
+        .dashboard-title h1 {
+            color: #32CD32;
+            margin: 0;
+        }
+        
+        .dashboard-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .dashboard-btn {
+            padding: 10px 20px;
+            background: #32CD32;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .dashboard-btn:hover {
+            background: #2db82d;
+        }
+        
+        .btn-secondary {
+            background: #333;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #444;
+        }
+        
+        .btn-danger {
+            background: #ff4444;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #ff3333;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .dashboard-card {
+            background: #111;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #32CD32;
+        }
+        
+        .calendar-card {
+            grid-column: span 2;
+        }
+        
+        @media (max-width: 1024px) {
+            .calendar-card {
+                grid-column: span 1;
+            }
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .card-header h2 {
+            color: #32CD32;
+            margin: 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-item {
+            background: #181818;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #32CD32;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Calendar Styles */
+        #calendar {
+            background: #111;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        
+        /* Booking List */
+        .booking-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .booking-item {
+            background: #181818;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #32CD32;
+        }
+        
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .booking-service {
+            font-weight: bold;
+            color: #32CD32;
+        }
+        
+        .booking-date {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .booking-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .booking-detail {
+            font-size: 0.9rem;
+        }
+        
+        .booking-detail strong {
+            color: #ddd;
+        }
+        
+        .booking-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-confirmed {
+            background: rgba(50, 205, 50, 0.2);
+            color: #32CD32;
+        }
+        
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .status-completed {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-left: 4px solid #ff4444;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ff4444;
+        }
+        
+        .modal-header h2 {
+            color: #ff4444;
+            margin: 0;
+        }
+        
+        .close-modal {
+            float: right;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+            font-weight: bold;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #32CD32;
+        }
+        
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .export-btn {
+            padding: 12px 20px;
+            background: #32CD32;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .export-btn:hover {
+            background: #2db82d;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Success Message */
+        .success-message {
+            background: rgba(50, 205, 50, 0.2);
+            border-left: 3px solid #32CD32;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        /* Loading State */
+        .loading-spinner {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading-spinner i {
+            font-size: 2rem;
+            color: #32CD32;
+        }
+        
+        /* Connection Status */
+        .connection-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .status-online {
+            background: rgba(50, 205, 50, 0.2);
+            color: #32CD32;
+        }
+        
+        .status-offline {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff4444;
+        }
+        
+        /* Admin Controls */
+        .admin-controls {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+    </style>
 </head>
 <body>
+    <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo">
                 <h1><span class="logo-highlight">Kali</span> MorningStar</h1>
-                <p>Booking Dashboard</p>
+                <p>Traveling General Contractor</p>
             </div>
             <div class="nav-menu">
-                <a href="/index.html">Home</a>
-                <a href="/services.html">Services</a>
-                <a href="/booking.html">Book</a>
-                <a href="/dashboard.html" class="active">Dashboard</a>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="nav-link active"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="checkout.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Checkout</a>
             </div>
         </div>
     </nav>
 
-    <!-- Login gate -->
-    <div id="loginView" class="kms-login" hidden>
-        <form id="loginForm" class="kms-login-card">
-            <h2>Dashboard sign in</h2>
-            <p>This area is restricted.</p>
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" autocomplete="current-password" required>
-            <button type="submit" class="kms-btn kms-btn-primary">Sign in</button>
-            <p id="loginError" class="kms-error" role="alert"></p>
-        </form>
-    </div>
-
-    <!-- Dashboard -->
-    <div id="dashboardView" class="dashboard-container container" hidden>
-        <div class="kms-head">
-            <div>
-                <h1>Booking Dashboard</h1>
-                <p>Manage all scheduled services and view bookings</p>
+    <!-- Dashboard Page -->
+    <section class="dashboard-page">
+        <div class="dashboard-container">
+            
+            <!-- Success Message (shown after payment) -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> 
+                <strong>Payment Successful!</strong> Your booking has been confirmed. Details have been sent to your email.
+                <span class="connection-status status-online" id="dbStatus">
+                    <i class="fas fa-database"></i> Cloudflare DB Connected
+                </span>
             </div>
-            <div class="kms-head-actions">
-                <button class="kms-btn kms-btn-primary" id="exportBtn">
-                    <i class="fas fa-file-export"></i> Export CSV
+            
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h1><i class="fas fa-chart-line"></i> Booking Dashboard</h1>
+                    <p>Manage your bookings and calendar 
+                        <span id="cloudflareStatus" class="connection-status status-online">
+                            <i class="fas fa-cloud"></i> Cloudflare DB
+                        </span>
+                    </p>
+                </div>
+                
+                <div class="dashboard-actions">
+                    <a href="services.html" class="dashboard-btn">
+                        <i class="fas fa-plus"></i> New Booking
+                    </a>
+                    <button class="dashboard-btn btn-secondary" id="exportDataBtn">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="dashboard-btn btn-danger" id="clearDataBtn">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                    <button class="dashboard-btn" id="syncDataBtn">
+                        <i class="fas fa-sync-alt"></i> Sync Now
+                    </button>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                
+                <!-- Statistics Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-bar"></i> Booking Statistics</h2>
+                        <span id="statsDate">Today</span>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalBookings">0</div>
+                            <div class="stat-label">Total Bookings</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-value" id="confirmedBookings">0</div>
+                            <div class="stat-label">Confirmed</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-value" id="pendingBookings">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalRevenue">$0</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h3 style="color:#32CD32; margin-bottom:10px;">Quick Actions</h3>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="dashboard-btn" style="padding:8px 15px; font-size:0.9rem;" onclick="window.location.href='services.html'">
+                                <i class="fas fa-paint-roller"></i> Painting
+                            </button>
+                            <button class="dashboard-btn" style="padding:8px 15px; font-size:0.9rem;" onclick="window.location.href='services.html'">
+                                <i class="fas fa-toolbox"></i> Drywall
+                            </button>
+                            <button class="dashboard-btn" style="padding:8px 15px; font-size:0.9rem;" onclick="window.location.href='services.html'">
+                                <i class="fas fa-th-large"></i> Flooring
+                            </button>
+                            <button class="dashboard-btn" style="padding:8px 15px; font-size:0.9rem;" onclick="window.location.href='services.html'">
+                                <i class="fas fa-broom"></i> Cleaning
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Database Info -->
+                    <div class="admin-controls">
+                        <h3 style="color:#32CD32; margin-bottom:10px;">Database Information</h3>
+                        <div style="background:#181818; padding:15px; border-radius:5px;">
+                            <p style="color:#aaa; margin-bottom:5px;">
+                                <strong>Backend:</strong> Cloudflare Workers + KV/D1 Database
+                            </p>
+                            <p style="color:#aaa; margin-bottom:5px;">
+                                <strong>Sync Status:</strong> 
+                                <span id="syncStatus">Synced</span>
+                            </p>
+                            <p style="color:#aaa;">
+                                <strong>Last API Call:</strong> 
+                                <span id="lastApiCall">Just now</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Bookings Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-clock"></i> Recent Bookings</h2>
+                        <div style="display:flex; gap:10px;">
+                            <button id="refreshBookings" style="background:none; border:none; color:#32CD32; cursor:pointer;">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                            <span id="lastRefresh" style="color:#666; font-size:0.8rem;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-list" id="bookingList">
+                        <!-- Bookings will be loaded here -->
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading bookings from Cloudflare DB...</p>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button id="viewAllBookings" class="dashboard-btn" style="width:100%;">
+                            <i class="fas fa-list"></i> View All Bookings
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Calendar Card -->
+                <div class="dashboard-card calendar-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar-alt"></i> Booking Calendar</h2>
+                        <div style="display:flex; gap:10px;">
+                            <button id="prevMonth" class="dashboard-btn" style="padding:5px 15px;">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button id="nextMonth" class="dashboard-btn" style="padding:5px 15px;">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <button id="todayBtn" class="dashboard-btn" style="padding:5px 15px;">
+                                Today
+                            </button>
+                            <button id="refreshCalendar" class="dashboard-btn" style="padding:5px 15px;">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="calendar"></div>
+                    
+                    <div style="margin-top:20px; padding-top:20px; border-top:1px solid #333;">
+                        <h3 style="color:#32CD32; margin-bottom:10px;">Calendar Legend</h3>
+                        <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                            <div style="display:flex; align-items:center; gap:5px;">
+                                <div style="width:15px; height:15px; background:#32CD32; border-radius:3px;"></div>
+                                <span style="color:#aaa; font-size:0.9rem;">Available</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:5px;">
+                                <div style="width:15px; height:15px; background:#ff4444; border-radius:3px;"></div>
+                                <span style="color:#aaa; font-size:0.9rem;">Booked</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:5px;">
+                                <div style="width:15px; height:15px; background:#ffc107; border-radius:3px;"></div>
+                                <span style="color:#aaa; font-size:0.9rem;">Pending</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:5px;">
+                                <div style="width:15px; height:15px; background:#2196f3; border-radius:3px;"></div>
+                                <span style="color:#aaa; font-size:0.9rem;">Completed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Export Tools Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-tools"></i> Tools & Export</h2>
+                    </div>
+                    
+                    <div class="export-options">
+                        <button class="export-btn" id="exportCSVBtn">
+                            <i class="fas fa-file-csv"></i> Export to CSV
+                        </button>
+                        
+                        <button class="export-btn" id="exportJSONBtn">
+                            <i class="fas fa-file-code"></i> Export to JSON
+                        </button>
+                        
+                        <button class="export-btn" id="printScheduleBtn">
+                            <i class="fas fa-print"></i> Print Schedule
+                        </button>
+                        
+                        <button class="export-btn" id="backupDataBtn">
+                            <i class="fas fa-save"></i> Backup to Cloudflare
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top:20px;">
+                        <h3 style="color:#32CD32; margin-bottom:10px;">System Information</h3>
+                        <div style="background:#181818; padding:15px; border-radius:5px;">
+                            <p style="color:#aaa; margin-bottom:5px;">
+                                <strong>Database:</strong> Cloudflare D1/KV
+                            </p>
+                            <p style="color:#aaa; margin-bottom:5px;">
+                                <strong>API Endpoint:</strong> 
+                                <span id="apiEndpoint">/api/bookings</span>
+                            </p>
+                            <p style="color:#aaa; margin-bottom:5px;">
+                                <strong>Last Backup:</strong> 
+                                <span id="lastBackup">Never</span>
+                            </p>
+                            <p style="color:#aaa;">
+                                <strong>Payment Processor:</strong> Authorize.net (Test Mode)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Footer Note -->
+            <div style="text-align:center; margin-top:40px; padding-top:20px; border-top:1px solid #333;">
+                <p style="color:#666;">
+                    Dashboard updates in real-time. For immediate assistance, call 
+                    <strong style="color:#32CD32;">860-936-8202</strong> or email 
+                    <strong style="color:#32CD32;">kingkali@kalimorningstar.dev</strong>
+                </p>
+                <p style="color:#666; font-size:0.9rem; margin-top:10px;">
+                    All data is stored securely in Cloudflare's global database.
+                </p>
+                <p style="color:#666; font-size:0.8rem; margin-top:5px;">
+                    API Status: <span id="apiStatus">Checking...</span>
+                </p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-download"></i> Export Data</h2>
+                <button class="close-modal" id="closeExportModal">&times;</button>
+            </div>
+            
+            <form id="exportForm">
+                <div class="form-group">
+                    <label class="form-label">Export Format</label>
+                    <select class="form-input" id="exportFormat">
+                        <option value="csv">CSV (Excel compatible)</option>
+                        <option value="json">JSON (For backups)</option>
+                        <option value="pdf">PDF (Printable)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Date Range</label>
+                    <select class="form-input" id="exportDateRange">
+                        <option value="all">All Dates</option>
+                        <option value="today">Today Only</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="customDateRange" style="display:none;">
+                    <label class="form-label">Custom Dates</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <input type="date" class="form-input" id="exportStartDate">
+                        <input type="date" class="form-input" id="exportEndDate">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Include Fields</label>
+                    <div style="background:#222; padding:15px; border-radius:5px;">
+                        <label style="display:block; margin-bottom:8px;">
+                            <input type="checkbox" checked> Customer Information
+                        </label>
+                        <label style="display:block; margin-bottom:8px;">
+                            <input type="checkbox" checked> Service Details
+                        </label>
+                        <label style="display:block; margin-bottom:8px;">
+                            <input type="checkbox" checked> Payment Information
+                        </label>
+                        <label style="display:block; margin-bottom:8px;">
+                            <input type="checkbox" checked> Dates & Times
+                        </label>
+                        <label style="display:block;">
+                            <input type="checkbox"> Notes & Comments
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="export-btn" style="width:100%;">
+                    <i class="fas fa-download"></i> Generate Export
                 </button>
-                <button class="kms-btn" id="logoutBtn">Sign out</button>
-            </div>
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>Total Bookings</h3>
-                <div id="totalBookings" class="stat-value">0</div>
-            </div>
-            <div class="stat-card">
-                <h3>Pending Confirmation</h3>
-                <div id="pendingBookings" class="stat-value">0</div>
-            </div>
-            <div class="stat-card">
-                <h3>This Month</h3>
-                <div id="monthBookings" class="stat-value">0</div>
-            </div>
-            <div class="stat-card">
-                <h3>Booked Revenue</h3>
-                <div id="totalRevenue" class="stat-value">$0.00</div>
-            </div>
-        </div>
-
-        <div class="kms-filters">
-            <input type="search" id="searchInput" placeholder="Search name, email, phone, ID">
-            <select id="statusFilter">
-                <option value="">All statuses</option>
-                <option value="pending">Pending</option>
-                <option value="confirmed">Confirmed</option>
-                <option value="completed">Completed</option>
-                <option value="cancelled">Cancelled</option>
-            </select>
-            <input type="date" id="fromFilter" aria-label="From date">
-            <input type="date" id="toFilter" aria-label="To date">
-            <button class="kms-btn" id="clearFilters">Clear</button>
-        </div>
-
-        <h2>All Bookings</h2>
-        <div class="kms-table-wrap">
-            <table id="bookingsTable">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Service</th>
-                        <th>Customer</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="bookingsBody"></tbody>
-            </table>
-        </div>
-        <p id="tableError" class="kms-error" role="alert"></p>
-    </div>
-
-    <!-- Detail modal -->
-    <div id="modal" class="kms-modal" hidden>
-        <div class="kms-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <div class="kms-modal-head">
-                <h2 id="modalTitle">Booking details</h2>
-                <button class="kms-btn kms-btn-ghost" id="modalClose" aria-label="Close">&times;</button>
-            </div>
-            <div id="modalBody"></div>
+                
+                <p style="text-align:center; color:#aaa; margin-top:15px;">
+                    Exported files are saved to your downloads folder.
+                </p>
+            </form>
         </div>
     </div>
 
-    <script src="/dashboard.js"></script>
+    <!-- Clear Data Modal -->
+    <div class="modal-overlay" id="clearModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Clear All Data</h2>
+                <button class="close-modal" id="closeClearModal">&times;</button>
+            </div>
+            
+            <div style="text-align:center; padding:20px;">
+                <i class="fas fa-trash-alt" style="font-size:4rem; color:#ff4444; margin-bottom:20px;"></i>
+                <h3 style="color:#ff4444;">Warning!</h3>
+                <p>This action will permanently delete ALL booking data from Cloudflare.</p>
+                <p><strong>This cannot be undone!</strong></p>
+                
+                <div style="margin-top:30px;">
+                    <button id="confirmClear" class="dashboard-btn btn-danger">
+                        <i class="fas fa-trash"></i> Delete All Data
+                    </button>
+                    <button id="cancelClear" class="dashboard-btn btn-secondary" style="margin-left:15px;">
+                        Cancel
+                    </button>
+                </div>
+                
+                <p style="color:#aaa; margin-top:30px; font-size:0.9rem;">
+                    Note: This will permanently remove all bookings from the database.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- Your existing footer -->
+
+    <!-- FullCalendar JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+
+    <!-- Cloudflare Dashboard Script -->
+    <!-- This will be File 5 -->
+    
+    <!-- Add this script tag -->
+    <script src="dashboard.js"></script>
+
+    <!-- Optional Flatpickr for date inputs if needed -->
+    <!-- Removed Flatpickr as it's not needed for this version -->
+
 </body>
 </html>

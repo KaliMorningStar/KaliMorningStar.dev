@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout - Kali MorningStar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-page {
+            background: #000;
+            color: white;
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+        
+        .checkout-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+        
+        .order-summary {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #32CD32;
+        }
+        
+        .payment-form {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #ff4444;
+        }
+        
+        .section-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid;
+        }
+        
+        .order-summary .section-header {
+            border-bottom-color: #32CD32;
+        }
+        
+        .payment-form .section-header {
+            border-bottom-color: #ff4444;
+        }
+        
+        .section-header h2 {
+            color: inherit;
+            margin: 0;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-details {
+            flex-grow: 1;
+        }
+        
+        .item-details h3 {
+            color: #32CD32;
+            margin-bottom: 5px;
+        }
+        
+        .item-details p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .item-price {
+            font-weight: bold;
+            color: white;
+        }
+        
+        .total-amount {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #32CD32;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .total-label {
+            color: #32CD32;
+        }
+        
+        .total-value {
+            color: white;
+        }
+        
+        /* Payment Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+            font-weight: bold;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #32CD32;
+            box-shadow: 0 0 0 2px rgba(50, 205, 50, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        /* Card Logos */
+        .card-logos {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .card-logo {
+            font-size: 2rem;
+            color: #666;
+        }
+        
+        .card-logo.active {
+            color: #32CD32;
+        }
+        
+        /* Security Badge */
+        .security-badge {
+            background: rgba(50, 205, 50, 0.1);
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+            margin-top: 25px;
+        }
+        
+        .security-badge i {
+            color: #32CD32;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Terms Agreement */
+        .terms-agreement {
+            background: rgba(255, 68, 68, 0.1);
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .terms-checkbox input {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .terms-checkbox label {
+            color: #ddd;
+            line-height: 1.5;
+        }
+        
+        .terms-link {
+            color: #32CD32 !important;
+            text-decoration: underline;
+        }
+        
+        .terms-link:hover {
+            color: #2db82d !important;
+        }
+        
+        /* Payment Button */
+        .payment-button {
+            width: 100%;
+            padding: 15px;
+            background: #32CD32;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .payment-button:hover {
+            background: #2db82d;
+        }
+        
+        .payment-button:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+        
+        /* Loading State */
+        .processing-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .processing-spinner {
+            text-align: center;
+        }
+        
+        .processing-spinner i {
+            font-size: 3rem;
+            color: #32CD32;
+            margin-bottom: 20px;
+        }
+        
+        /* Modal for Terms */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-left: 4px solid #ff4444;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ff4444;
+        }
+        
+        .modal-header h2 {
+            color: #ff4444;
+        }
+        
+        .close-modal {
+            float: right;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><span class="logo-highlight">Kali</span> MorningStar</h1>
+                <p>Traveling General Contractor</p>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Page -->
+    <section class="checkout-page">
+        <div class="checkout-container">
+            
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <div class="section-header">
+                    <h2 style="color:#32CD32;"><i class="fas fa-shopping-cart"></i> Order Summary</h2>
+                </div>
+                
+                <div class="order-item">
+                    <div class="item-details">
+                        <h3>Professional Painting</h3>
+                        <p>Minimum 100 sq. ft. at $3.50/sq. ft.</p>
+                    </div>
+                    <div class="item-price">$350.00</div>
+                </div>
+                
+                <div class="order-item">
+                    <div class="item-details">
+                        <h3>Service Deposit</h3>
+                        <p>Required to secure booking date</p>
+                    </div>
+                    <div class="item-price">$350.00</div>
+                </div>
+                
+                <div class="order-item">
+                    <div class="item-details">
+                        <h3>Final Balance</h3>
+                        <p>Due upon project completion</p>
+                    </div>
+                    <div class="item-price">Calculated at completion</div>
+                </div>
+                
+                <div class="total-amount">
+                    <span class="total-label">Today's Payment:</span>
+                    <span class="total-value">$350.00</span>
+                </div>
+                
+                <div class="card-logos">
+                    <i class="fab fa-cc-visa card-logo active"></i>
+                    <i class="fab fa-cc-mastercard card-logo active"></i>
+                    <i class="fab fa-cc-amex card-logo active"></i>
+                    <i class="fab fa-cc-discover card-logo active"></i>
+                </div>
+                
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Payment Processing</h3>
+                    <p>Your payment is protected by Authorize.net's secure gateway. We never store your full card details.</p>
+                </div>
+                
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #333;">
+                    <h3 style="color:#32CD32; margin-bottom: 15px;">Need Help?</h3>
+                    <p><i class="fas fa-phone"></i> Call us at 860-936-8202</p>
+                    <p><i class="fas fa-envelope"></i> Email kingkali@kalimorningstar.dev</p>
+                    <p><i class="fas fa-clock"></i> Support Hours: Mon-Fri, 8am-6pm EST</p>
+                </div>
+            </div>
+            
+            <!-- Payment Form -->
+            <div class="payment-form">
+                <div class="section-header">
+                    <h2 style="color:#ff4444;"><i class="fas fa-credit-card"></i> Payment Details</h2>
+                </div>
+                
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label class="form-label" for="cardName">Name on Card</label>
+                        <input type="text" id="cardName" class="form-input" placeholder="John Smith" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" required maxlength="19">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="expiryDate">Expiry Date</label>
+                            <input type="text" id="expiryDate" class="form-input" placeholder="MM/YY" required maxlength="5">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="cvv">CVV</label>
+                            <input type="text" id="cvv" class="form-input" placeholder="123" required maxlength="4">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email for Receipt</label>
+                        <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                        <p style="color:#aaa; font-size:0.85rem; margin-top:5px;">Booking confirmation will be sent here</p>
+                    </div>
+                    
+                    <!-- Terms Agreement -->
+                    <div class="terms-agreement">
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <label for="agreeTerms">
+                                I have read and agree to the 
+                                <a href="#" class="terms-link" id="viewTermsBtn">Kali MorningStar Service Agreement</a>. 
+                                I understand that deposits are non-refundable.
+                            </label>
+                        </div>
+                        
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="agreePrivacy" required>
+                            <label for="agreePrivacy">
+                                I consent to the collection and use of my payment information for this transaction.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="payment-button" id="submitPayment">
+                        <i class="fas fa-lock"></i> Pay $350.00 Securely
+                    </button>
+                    
+                    <p style="text-align: center; color:#aaa; font-size:0.9rem; margin-top:15px;">
+                        You will be redirected to Authorize.net for secure payment processing
+                    </p>
+                </form>
+                
+                <!-- Test Mode Notice -->
+                <div style="background:#333; padding:15px; border-radius:5px; margin-top:25px; text-align:center;">
+                    <i class="fas fa-flask" style="color:#ff4444;"></i>
+                    <strong style="color:#ff4444;">TEST MODE ACTIVE</strong>
+                    <p style="color:#aaa; font-size:0.9rem; margin-top:5px;">
+                        Payments are currently processed in test mode. Use test card numbers.
+                    </p>
+                </div>
+                
+                <!-- Test Card Info -->
+                <div style="margin-top:20px; padding:15px; background:#222; border-radius:5px;">
+                    <h4 style="color:#ff4444; margin-bottom:10px;">Test Card Numbers:</h4>
+                    <p style="color:#aaa; font-size:0.9rem;">
+                        4242 4242 4242 4242 - Visa (any expiry, any CVV)<br>
+                        5555 5555 5555 4444 - MasterCard<br>
+                        3782 822463 10005 - American Express
+                    </p>
+                </div>
+                
+                <!-- Booking Details -->
+                <div style="margin-top:25px; padding-top:20px; border-top:1px solid #333;">
+                    <h4 style="color:#32CD32; margin-bottom:10px;">Booking Information:</h4>
+                    <p style="color:#aaa;"><strong>Service:</strong> Professional Painting</p>
+                    <p style="color:#aaa;"><strong>Deposit:</strong> $350.00 (Non-refundable)</p>
+                    <p style="color:#aaa;"><strong>Email for Confirmation:</strong> kingkali@kalimorningstar.dev</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processing Overlay -->
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="processing-spinner">
+            <i class="fas fa-cog fa-spin"></i>
+            <h3>Processing Payment</h3>
+            <p>Please do not refresh or close this window...</p>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal" id="termsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-contract"></i> Service Agreement</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            
+            <div style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+                <h3 style="color:#ff4444;">Important Terms Summary:</h3>
+                
+                <ul style="color:#ddd; line-height:1.6;">
+                    <li><strong>Deposits are NON-REFUNDABLE</strong> once paid</li>
+                    <li>Final pricing based on measured square footage</li>
+                    <li>Minimum service requirements apply</li>
+                    <li>90-day workmanship guarantee</li>
+                    <li>Cancellation results in deposit forfeiture</li>
+                    <li>Inspection within 1 day of completion recommended</li>
+                    <li>Payment via Authorize.net secure gateway</li>
+                </ul>
+                
+                <p style="margin-top:20px; color:#aaa;">
+                    By proceeding with payment, you agree to the full 
+                    <a href="terms.html" style="color:#32CD32;">Terms & Conditions</a> and 
+                    <a href="refund-policy.html" style="color:#32CD32;">Refund Policy</a>.
+                </p>
+                
+                <div style="margin-top:30px; padding-top:20px; border-top:1px solid #333;">
+                    <button id="agreeToTerms" style="padding:12px 25px; background:#32CD32; color:black; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">
+                        I Understand & Agree
+                    </button>
+                    <button id="cancelTerms" style="padding:12px 25px; background:#333; color:white; border:none; border-radius:5px; margin-left:10px; cursor:pointer;">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- Your existing footer -->
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Format card number
+            const cardNumber = document.getElementById('cardNumber');
+            cardNumber.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let formatted = value.replace(/(\d{4})/g, '$1 ').trim();
+                e.target.value = formatted.substring(0, 19);
+                
+                // Update card logos
+                updateCardLogo(value);
+            });
+            
+            // Format expiry date
+            const expiryDate = document.getElementById('expiryDate');
+            expiryDate.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/[^0-9]/g, '');
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value.substring(0, 5);
+            });
+            
+            // Format CVV
+            const cvv = document.getElementById('cvv');
+            cvv.addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            });
+            
+            // Card logo detection
+            function updateCardLogo(cardNumber) {
+                const cardLogos = document.querySelectorAll('.card-logo');
+                cardLogos.forEach(logo => logo.classList.remove('active'));
+                
+                if (!cardNumber) return;
+                
+                if (cardNumber.startsWith('4')) {
+                    document.querySelector('.fa-cc-visa').classList.add('active');
+                } else if (cardNumber.startsWith('5')) {
+                    document.querySelector('.fa-cc-mastercard').classList.add('active');
+                } else if (cardNumber.startsWith('34') || cardNumber.startsWith('37')) {
+                    document.querySelector('.fa-cc-amex').classList.add('active');
+                } else if (cardNumber.startsWith('6')) {
+                    document.querySelector('.fa-cc-discover').classList.add('active');
+                }
+            }
+            
+            // Terms modal
+            const viewTermsBtn = document.getElementById('viewTermsBtn');
+            const termsModal = document.getElementById('termsModal');
+            const closeModal = document.getElementById('closeModal');
+            const cancelTerms = document.getElementById('cancelTerms');
+            
+            viewTermsBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                termsModal.style.display = 'flex';
+            });
+            
+            closeModal.addEventListener('click', function() {
+                termsModal.style.display = 'none';
+            });
+            
+            cancelTerms.addEventListener('click', function() {
+                termsModal.style.display = 'none';
+            });
+            
+            document.getElementById('agreeToTerms').addEventListener('click', function() {
+                termsModal.style.display = 'none';
+                document.getElementById('agreeTerms').checked = true;
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === termsModal) {
+                    termsModal.style.display = 'none';
+                }
+            });
+            
+            // Form submission
+            const paymentForm = document.getElementById('paymentForm');
+            const processingOverlay = document.getElementById('processingOverlay');
+            
+            paymentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate terms agreement
+                if (!document.getElementById('agreeTerms').checked || 
+                    !document.getElementById('agreePrivacy').checked) {
+                    alert('Please agree to the terms and privacy policy before proceeding.');
+                    return;
+                }
+                
+                // Show processing overlay
+                processingOverlay.style.display = 'flex';
+                
+                // Simulate payment processing
+                setTimeout(function() {
+                    // In real implementation, this would redirect to Authorize.net
+                    // For now, simulate successful payment
+                    alert('Payment processed successfully! Redirecting to confirmation...');
+                    
+                    // Store booking data (in real app, this would go to backend)
+                    const bookingData = {
+                        service: 'Professional Painting',
+                        depositAmount: '350.00',
+                        customerEmail: document.getElementById('email').value,
+                        paymentDate: new Date().toISOString(),
+                        status: 'confirmed'
+                    };
+                    
+                    localStorage.setItem('latestBooking', JSON.stringify(bookingData));
+                    
+                    // Redirect to confirmation or dashboard
+                    window.location.href = 'dashboard.html?payment=success';
+                    
+                }, 2000);
+            });
+            
+            // Populate email with default if available
+            const emailInput = document.getElementById('email');
+            const storedEmail = localStorage.getItem('customerEmail');
+            if (storedEmail) {
+                emailInput.value = storedEmail;
+            }
+            
+            // Store email when changed
+            emailInput.addEventListener('change', function() {
+                localStorage.setItem('customerEmail', this.value);
+            });
+            
+            // Card name formatting
+            const cardNameInput = document.getElementById('cardName');
+            cardNameInput.addEventListener('input', function(e) {
+                this.value = this.value.toUpperCase();
+            });
+            
+            // Add test mode notice in console
+            console.log('%c TEST MODE ACTIVE %c Use test card numbers for payment simulation', 
+                       'background:#ff4444; color:white; padding:5px;', 
+                       'background:#333; color:#aaa; padding:5px;');
+        });
+    </script>
+</body>
+</html>

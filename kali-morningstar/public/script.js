@@ -1,289 +1,277 @@
-// Cart Management System
-let cart = JSON.parse(localStorage.getItem('kaliCart')) || [];
-let services = {
-    1: { name: "Drywall Installation", price: 2.5, unit: "per sq.ft" },
-    2: { name: "Flooring Installation", price: 5, unit: "per sq.ft" },
-    3: { name: "Roof Repair/Replacement", price: 300, unit: "starting at" },
-    4: { name: "Interior Painting", price: 3.5, unit: "per sq.ft" },
-    5: { name: "Driveway Cleaning", price: 150, unit: "per job" },
-    6: { name: "Deck Cleaning", price: 200, unit: "per job" },
-    7: { name: "House Exterior Cleaning", price: 250, unit: "per job" },
-    8: { name: "Home Deep Cleaning", price: 200, unit: "" },
-    9: { name: "Office Cleaning", price: 150, unit: "per week" },
-    10: { name: "Move Out Cleaning", price: 250, unit: "per job" }
+/**
+ * Kali MorningStar - Global JavaScript Functions
+ */
+
+// Global configuration
+const CONFIG = {
+    CLOUDFLARE_API_URL: '/api/bookings',
+    API_KEY: 'YOUR_API_KEY_HERE',
+    TEST_MODE: true
 };
 
-// Update cart count in navigation
-function updateCartCount() {
-    const count = cart.reduce((total, item) => total + item.quantity, 0);
-    document.querySelectorAll('.cart-count').forEach(element => {
-        element.textContent = count;
-    });
-    localStorage.setItem('kaliCart', JSON.stringify(cart));
-}
-
-// Add item to cart
-function addToCart(serviceId) {
-    const existingItem = cart.find(item => item.id === serviceId);
-    
-    if (existingItem) {
-        existingItem.quantity += 1;
-    } else {
-        cart.push({
-            id: serviceId,
-            name: services[serviceId].name,
-            price: services[serviceId].price,
-            quantity: 1,
-            unit: services[serviceId].unit
-        });
+// Show notification toast
+function showToast(message, type = 'info', duration = 3000) {
+    // Remove existing toast
+    const existingToast = document.querySelector('.toast-notification');
+    if (existingToast) {
+        existingToast.remove();
     }
     
-    updateCartCount();
-    updateCartDisplay();
-    showNotification(`${services[serviceId].name} added to cart!`);
-}
-
-// Remove item from cart
-function removeFromCart(serviceId) {
-    cart = cart.filter(item => item.id !== serviceId);
-    updateCartCount();
-    updateCartDisplay();
-}
-
-// Update quantity
-function updateQuantity(serviceId, change) {
-    const item = cart.find(item => item.id === serviceId);
-    if (item) {
-        item.quantity += change;
-        if (item.quantity <= 0) {
-            removeFromCart(serviceId);
-        } else {
-            updateCartCount();
-            updateCartDisplay();
-        }
-    }
-}
-
-// Update cart display on services page
-function updateCartDisplay() {
-    const cartItemsEl = document.getElementById('cart-items');
-    const cartTotalEl = document.getElementById('cart-total');
-    
-    if (cartItemsEl) {
-        if (cart.length === 0) {
-            cartItemsEl.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
-        } else {
-            cartItemsEl.innerHTML = cart.map(item => `
-                <div class="cart-item">
-                    <div>
-                        <strong>${item.name}</strong>
-                        <p>${item.quantity} × $${item.price.toFixed(2)} ${item.unit}</p>
-                    </div>
-                    <div>
-                        <span>$${(item.quantity * item.price).toFixed(2)}</span>
-                        <div class="quantity-controls">
-                            <button onclick="updateQuantity(${item.id}, -1)">-</button>
-                            <span>${item.quantity}</span>
-                            <button onclick="updateQuantity(${item.id}, 1)">+</button>
-                        </div>
-                        <button onclick="removeFromCart(${item.id})" class="remove-btn">Remove</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-    }
-    
-    if (cartTotalEl) {
-        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        cartTotalEl.textContent = total.toFixed(2);
-    }
-    
-    // Update checkout page if it exists
-    updateCheckoutDisplay();
-}
-
-// Update checkout page display
-function updateCheckoutDisplay() {
-    const checkoutItemsEl = document.getElementById('checkout-items');
-    const subtotalEl = document.getElementById('subtotal');
-    const taxEl = document.getElementById('tax');
-    const grandTotalEl = document.getElementById('grand-total');
-    
-    if (checkoutItemsEl) {
-        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        const tax = subtotal * 0.08; // 8% tax rate (adjust as needed)
-        const grandTotal = subtotal + tax;
-        
-        if (cart.length === 0) {
-            checkoutItemsEl.innerHTML = '<p class="empty-cart">No items in cart</p>';
-        } else {
-            checkoutItemsEl.innerHTML = cart.map(item => `
-                <div class="order-item">
-                    <span>${item.name} (${item.quantity})</span>
-                    <span>$${(item.price * item.quantity).toFixed(2)}</span>
-                </div>
-            `).join('');
-        }
-        
-        if (subtotalEl) {
-            subtotalEl.textContent = subtotal.toFixed(2);
-        }
-        if (taxEl) {
-            taxEl.textContent = tax.toFixed(2);
-        }
-        if (grandTotalEl) {
-            grandTotalEl.textContent = grandTotal.toFixed(2);
-        }
-    }
-}
-
-// Show notification
-function showNotification(message) {
-    const notification = document.createElement('div');
-    notification.className = 'notification';
-    notification.innerHTML = `
-        <i class="fas fa-check-circle"></i>
-        <span>${message}</span>
-    `;
-    notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: #27ae60;
-        color: white;
-        padding: 1rem 2rem;
-        border-radius: 5px;
-        z-index: 10000;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    // Create toast
+    const toast = document.createElement('div');
+    toast.className = `toast-notification ${type}`;
+    toast.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px;">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 
+                              type === 'warning' ? 'exclamation-triangle' : 
+                              type === 'error' ? 'times-circle' : 'info-circle'}"></i>
+            <span>${message}</span>
+        </div>
     `;
     
-    document.body.appendChild(notification);
+    // Style the toast
+    toast.style.position = 'fixed';
+    toast.style.top = '20px';
+    toast.style.right = '20px';
+    toast.style.background = type === 'success' ? '#32CD32' : 
+                             type === 'warning' ? '#ffc107' : 
+                             type === 'error' ? '#ff4444' : '#333';
+    toast.style.color = type === 'success' ? 'black' : 'white';
+    toast.style.padding = '15px 20px';
+    toast.style.borderRadius = '5px';
+    toast.style.zIndex = '9999';
+    toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+    toast.style.minWidth = '300px';
+    toast.style.maxWidth = '400px';
     
+    document.body.appendChild(toast);
+    
+    // Auto-remove after duration
     setTimeout(() => {
-        notification.style.opacity = '0';
-        notification.style.transform = 'translateX(100%)';
-        setTimeout(() => notification.remove(), 300);
-    }, 3000);
+        toast.remove();
+    }, duration);
 }
 
-// Generate order number
-function generateOrderNumber() {
-    const date = new Date();
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-    return `KM-${year}-${month}-${random}`;
+// Format currency
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 2
+    }).format(amount);
 }
 
-// Submit order
-document.addEventListener('DOMContentLoaded', function() {
-    const checkoutForm = document.getElementById('checkout-form');
-    const confirmationModal = document.getElementById('confirmation-modal');
+// Format date
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+// Format datetime
+function formatDateTime(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+// Validate email
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+// Validate phone
+function isValidPhone(phone) {
+    const phoneRegex = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
+    return phoneRegex.test(phone);
+}
+
+// Show loading overlay
+function showLoadingOverlay(message = 'Loading...') {
+    // Remove existing overlay
+    const existingOverlay = document.getElementById('globalLoadingOverlay');
+    if (existingOverlay) {
+        existingOverlay.remove();
+    }
     
-    if (checkoutForm) {
-        checkoutForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            if (cart.length === 0) {
-                alert('Please add services to your cart before checking out.');
-                return;
-            }
-            
-            // Generate order data
-            const orderData = {
-                customer: {
-                    name: document.getElementById('name').value,
-                    email: document.getElementById('email').value,
-                    phone: document.getElementById('phone').value,
-                    address: document.getElementById('address').value,
-                    serviceDate: document.getElementById('service-date').value,
-                    paymentMethod: document.getElementById('payment-method').value,
-                    notes: document.getElementById('notes').value
-                },
-                services: cart,
-                orderNumber: generateOrderNumber(),
-                timestamp: new Date().toISOString()
-            };
-            
-            // In a real implementation, you would send this data to your server
-            console.log('Order submitted:', orderData);
-            
-            // Save order to localStorage for demonstration
-            const orders = JSON.parse(localStorage.getItem('kaliOrders')) || [];
-            orders.push(orderData);
-            localStorage.setItem('kaliOrders', JSON.stringify(orders));
-            
-            // Show confirmation modal
-            document.getElementById('order-number').textContent = orderData.orderNumber;
-            confirmationModal.style.display = 'flex';
-            
-            // Clear cart
-            cart = [];
-            updateCartCount();
-            localStorage.removeItem('kaliCart');
-            
-            // Reset form
-            checkoutForm.reset();
+    // Create overlay
+    const overlay = document.createElement('div');
+    overlay.id = 'globalLoadingOverlay';
+    overlay.style.position = 'fixed';
+    overlay.style.top = '0';
+    overlay.style.left = '0';
+    overlay.style.width = '100%';
+    overlay.style.height = '100%';
+    overlay.style.background = 'rgba(0,0,0,0.9)';
+    overlay.style.zIndex = '9998';
+    overlay.style.display = 'flex';
+    overlay.style.alignItems = 'center';
+    overlay.style.justifyContent = 'center';
+    
+    overlay.innerHTML = `
+        <div style="text-align:center;">
+            <i class="fas fa-spinner fa-spin" style="font-size:3rem; color:#32CD32; margin-bottom:20px;"></i>
+            <h3 style="color:#32CD32;">${message}</h3>
+        </div>
+    `;
+    
+    document.body.appendChild(overlay);
+    return overlay;
+}
+
+// Hide loading overlay
+function hideLoadingOverlay() {
+    const overlay = document.getElementById('globalLoadingOverlay');
+    if (overlay) {
+        overlay.remove();
+    }
+}
+
+// Confirm dialog
+function showConfirmDialog(message, confirmText = 'Confirm', cancelText = 'Cancel') {
+    return new Promise((resolve) => {
+        // Remove existing dialog
+        const existingDialog = document.getElementById('globalConfirmDialog');
+        if (existingDialog) {
+            existingDialog.remove();
+        }
+        
+        // Create dialog
+        const dialog = document.createElement('div');
+        dialog.id = 'globalConfirmDialog';
+        dialog.style.position = 'fixed';
+        dialog.style.top = '0';
+        dialog.style.left = '0';
+        dialog.style.width = '100%';
+        dialog.style.height = '100%';
+        dialog.style.background = 'rgba(0,0,0,0.8)';
+        dialog.style.zIndex = '9997';
+        dialog.style.display = 'flex';
+        dialog.style.alignItems = 'center';
+        dialog.style.justifyContent = 'center';
+        
+        dialog.innerHTML = `
+            <div style="background:#111; padding:30px; border-radius:10px; max-width:400px; width:90%; border-left:4px solid #32CD32;">
+                <h3 style="color:#32CD32; margin-bottom:20px;">Confirmation</h3>
+                <p style="color:#ddd; margin-bottom:30px;">${message}</p>
+                <div style="display:flex; gap:15px; justify-content:flex-end;">
+                    <button id="confirmCancelBtn" style="padding:10px 20px; background:#333; color:#ddd; border:none; border-radius:5px; cursor:pointer;">
+                        ${cancelText}
+                    </button>
+                    <button id="confirmOkBtn" style="padding:10px 20px; background:#32CD32; color:black; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">
+                        ${confirmText}
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(dialog);
+        
+        // Add event listeners
+        document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+            dialog.remove();
+            resolve(false);
         });
-    }
-    
-    // Initialize
-    updateCartCount();
-    updateCartDisplay();
-});
-
-// Modal functions
-function closeModal() {
-    const modal = document.getElementById('confirmation-modal');
-    modal.style.display = 'none';
-    window.location.href = 'index.html';
+        
+        document.getElementById('confirmOkBtn').addEventListener('click', () => {
+            dialog.remove();
+            resolve(true);
+        });
+        
+        // Close on background click
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) {
+                dialog.remove();
+                resolve(false);
+            }
+        });
+    });
 }
 
-// Close modal when clicking outside
-window.onclick = function(event) {
-    const modal = document.getElementById('confirmation-modal');
-    if (event.target === modal) {
-        closeModal();
+// Check Cloudflare connection
+async function checkCloudflareConnection() {
+    try {
+        if (!CONFIG.CLOUDFLARE_API_URL || CONFIG.API_KEY === 'YOUR_API_KEY_HERE') {
+            return { connected: false, message: 'Cloudflare not configured' };
+        }
+        
+        const response = await fetch(`${CONFIG.CLOUDFLARE_API_URL}/health`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-API-Key': CONFIG.API_KEY
+            }
+        });
+        
+        if (response.ok) {
+            return { connected: true, message: 'Connected to Cloudflare DB' };
+        } else {
+            return { connected: false, message: `API returned ${response.status}` };
+        }
+        
+    } catch (error) {
+        return { 
+            connected: false, 
+            message: `Connection failed: ${error.message}` 
+        };
     }
-};
+}
 
-// Style for quantity controls and remove button
-const style = document.createElement('style');
-style.textContent = `
-    .quantity-controls {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin: 0 1rem;
+// Initialize page
+function initializePage() {
+    console.log(`Kali MorningStar Booking System - ${new Date().toLocaleString()}`);
+    
+    // Add test mode notice if in test mode
+    if (CONFIG.TEST_MODE) {
+        const testNotice = document.createElement('div');
+        testNotice.style.position = 'fixed';
+        testNotice.style.bottom = '10px';
+        testNotice.style.right = '10px';
+        testNotice.style.background = '#ff4444';
+        testNotice.style.color = 'white';
+        testNotice.style.padding = '8px 15px';
+        testNotice.style.borderRadius = '5px';
+        testNotice.style.fontSize = '0.8rem';
+        testNotice.style.zIndex = '9996';
+        testNotice.innerHTML = '<i class="fas fa-flask"></i> TEST MODE';
+        
+        document.body.appendChild(testNotice);
     }
     
-    .quantity-controls button {
-        background: #3498db;
-        color: white;
-        border: none;
-        width: 25px;
-        height: 25px;
-        border-radius: 50%;
-        cursor: pointer;
-    }
-    
-    .remove-btn {
-        background: #e74c3c;
-        color: white;
-        border: none;
-        padding: 0.25rem 0.5rem;
-        border-radius: 4px;
-        cursor: pointer;
-        margin-left: 1rem;
-    }
-    
-    .empty-cart {
-        text-align: center;
-        color: #7f8c8d;
-        font-style: italic;
-    }
-`;
-document.head.appendChild(style);
+    // Update copyright year
+    const copyrightElements = document.querySelectorAll('[data-current-year]');
+    copyrightElements.forEach(el => {
+        el.textContent = new Date().getFullYear();
+    });
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializePage);
+} else {
+    initializePage();
+}
+
+// Export functions globally
+window.KaliUtils = {
+    showToast,
+    formatCurrency,
+    formatDate,
+    formatDateTime,
+    isValidEmail,
+    isValidPhone,
+    showLoadingOverlay,
+    hideLoadingOverlay,
+    showConfirmDialog,
+    checkCloudflareConnection,
+    CONFIG
+};

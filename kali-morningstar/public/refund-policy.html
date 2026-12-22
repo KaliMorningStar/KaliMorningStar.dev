@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund Policy - Kali MorningStar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .legal-page {
+            background: #000;
+            color: white;
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+        
+        .legal-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #111;
+            padding: 40px;
+            border-radius: 10px;
+            border-left: 4px solid #ff4444;
+        }
+        
+        .legal-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 20px;
+        }
+        
+        .legal-header h1 {
+            color: #ff4444;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .legal-section {
+            margin-bottom: 30px;
+        }
+        
+        .legal-section h2 {
+            color: #ff4444;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        
+        .legal-section p, .legal-section li {
+            color: #ddd;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .policy-table th {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff4444;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #333;
+        }
+        
+        .policy-table td {
+            padding: 12px;
+            border-bottom: 1px solid #333;
+            color: #ddd;
+        }
+        
+        .policy-table tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .warning-box {
+            background: rgba(255, 68, 68, 0.1);
+            border-left: 3px solid #ff4444;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .no-refund {
+            background: rgba(255, 68, 68, 0.2);
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+        
+        .back-buttons {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .btn-return {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #32CD32;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+        
+        .btn-return:hover {
+            background: #2db82d;
+        }
+        
+        .btn-secondary {
+            background: #333;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #444;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><span class="logo-highlight">Kali</span> MorningStar</h1>
+                <p>Traveling General Contractor</p>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Refund Policy Content -->
+    <section class="legal-page">
+        <div class="legal-container">
+            <div class="legal-header">
+                <h1><i class="fas fa-hand-holding-usd"></i> Refund Policy</h1>
+                <p><strong>Effective Date:</strong> March 2024</p>
+                <p><strong>Last Updated:</strong> ${new Date().toLocaleDateString()}</p>
+            </div>
+            
+            <div class="no-refund">
+                <h2 style="color: #ff4444; margin-top: 0;">IMPORTANT NOTICE</h2>
+                <p>All deposits are NON-REFUNDABLE once paid. This policy applies to ALL services.</p>
+            </div>
+            
+            <div class="legal-section">
+                <h2>1. Deposit Policy</h2>
+                <p><strong>Purpose of Deposits:</strong> Service deposits secure:</p>
+                <ul>
+                    <li>Your exclusive booking date on our calendar</li>
+                    <li>Material procurement and scheduling costs</li>
+                    <li>Planning and preparation time</li>
+                    <li>Turned-away business during reserved period</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <p><i class="fas fa-exclamation-triangle"></i> <strong>NON-REFUNDABLE:</strong> Once a deposit is paid, it cannot be refunded for any reason.</p>
+                </div>
+            </div>
+            
+            <div class="legal-section">
+                <h2>2. Service-Specific Deposit Amounts</h2>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Service Category</th>
+                            <th>Deposit Amount</th>
+                            <th>Non-Refundable</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Professional Painting (100 sq. ft. minimum)</td>
+                            <td>$350.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Drywall Services (50 sq. ft. minimum)</td>
+                            <td>$125.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Flooring – Laminate/Vinyl</td>
+                            <td>$175.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Flooring – Tile</td>
+                            <td>$250.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Flooring – Hardwood</td>
+                            <td>$300.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Roofing Services</td>
+                            <td>$300.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Office Maintenance/Cleaning</td>
+                            <td>$150.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>1–2 Bedroom Cleaning</td>
+                            <td>$200.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>3–4 Bedroom Cleaning</td>
+                            <td>$300.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Large Home Cleaning</td>
+                            <td>$400.00</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Pressure Washing Services</td>
+                            <td>$85-$300 (based on service)</td>
+                            <td>Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p><strong>Deposit Application:</strong> All deposits are applied toward your final invoice.</p>
+            </div>
+            
+            <div class="legal-section">
+                <h2>3. Cancellation Policy</h2>
+                
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Situation</th>
+                            <th>Deposit Status</th>
+                            <th>Options Available</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Customer cancels before service</td>
+                            <td>Forfeited - NON-REFUNDABLE</td>
+                            <td>Deposit credit toward future service within 6 months</td>
+                        </tr>
+                        <tr>
+                            <td>Customer reschedules (48+ hours notice)</td>
+                            <td>Retained - Applied to new date</td>
+                            <td>One reschedule permitted without penalty</td>
+                        </tr>
+                        <tr>
+                            <td>Customer reschedules (<48 hours notice)</td>
+                            <td>Retained - Rebooking fee may apply</td>
+                            <td>Additional $50 rebooking fee may apply</td>
+                        </tr>
+                        <tr>
+                            <td>Kali MorningStar cancels</td>
+                            <td>100% Refundable or transferable</td>
+                            <td>Full refund OR deposit credit + priority rescheduling</td>
+                        </tr>
+                        <tr>
+                            <td>Weather/Force Majeure cancellation</td>
+                            <td>Retained - Applied to rescheduled date</td>
+                            <td>Reschedule at earliest available date</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="warning-box">
+                    <p><i class="fas fa-exclamation-circle"></i> <strong>NO REFUNDS:</strong> Under NO circumstances are deposits refunded to original payment method once paid.</p>
+                </div>
+            </div>
+            
+            <div class="legal-section">
+                <h2>4. Rescheduling Policy</h2>
+                <p><strong>Rescheduling Options:</strong></p>
+                <ul>
+                    <li><strong>48+ Hours Notice:</strong> One free reschedule permitted</li>
+                    <li><strong><48 Hours Notice:</strong> $50 rebooking fee applies</li>
+                    <li><strong>Multiple Reschedules:</strong> Each additional reschedule requires $50 fee</li>
+                    <li><strong>Deposit Credit:</strong> Cancelled deposits remain as credit for up to 6 months</li>
+                </ul>
+                
+                <p><strong>To Reschedule:</strong> Contact kingkali@kalimorningstar.dev or call 860-936-8202.</p>
+            </div>
+            
+            <div class="legal-section">
+                <h2>5. Satisfaction Guarantee & Workmanship Issues</h2>
+                <p><strong>90-Day Workmanship Guarantee:</strong></p>
+                <ul>
+                    <li>All workmanship guaranteed for 90 days from completion</li>
+                    <li>Verified workmanship issues addressed at no additional cost</li>
+                    <li>Material defects are manufacturer responsibility</li>
+                    <li>Issues must be reported in writing within guarantee period</li>
+                </ul>
+                
+                <p><strong>Inspection Period:</strong> Customer should inspect work within one (1) calendar day of completion.</p>
+                
+                <p><strong>Concerns Process:</strong></p>
+                <ol>
+                    <li>Email written concerns to kingkali@kalimorningstar.dev within inspection period</li>
+                    <li>Include photos and detailed description</li>
+                    <li>Kali MorningStar will review within 48 business hours</li>
+                    <li>Verified issues will be scheduled for correction</li>
+                </ol>
+            </div>
+            
+            <div class="legal-section">
+                <h2>6. Final Payment & Completion</h2>
+                <ul>
+                    <li><strong>Final Invoice:</strong> Provided upon project completion</li>
+                    <li><strong>Payment Due:</strong> Final balance due upon completion unless otherwise arranged</li>
+                    <li><strong>Deposit Application:</strong> Deposit deducted from final total</li>
+                    <li><strong>Payment Methods:</strong> Credit/debit cards via Authorize.net secure gateway</li>
+                    <li><strong>Late Payments:</strong> 5% monthly fee on overdue balances after 30 days</li>
+                </ul>
+            </div>
+            
+            <div class="legal-section">
+                <h2>7. Contact & Dispute Resolution</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <p><i class="fas fa-envelope"></i> <strong>Email for Concerns:</strong></p>
+                        <p style="margin-left: 25px;">kingkali@kalimorningstar.dev</p>
+                    </div>
+                    <div>
+                        <p><i class="fas fa-phone"></i> <strong>Phone Support:</strong></p>
+                        <p style="margin-left: 25px;">860-936-8202</p>
+                        <p style="margin-left: 25px; color: #aaa; font-size: 0.9rem;">Monday-Friday, 8am-6pm EST</p>
+                    </div>
+                </div>
+                
+                <p><strong>Dispute Resolution Process:</strong></p>
+                <ol>
+                    <li>Email written concern with documentation</li>
+                    <li>Allow 5 business days for response</li>
+                    <li>Schedule discussion if needed</li>
+                    <li>Seek mediation if unresolved</li>
+                </ol>
+                
+                <div class="warning-box">
+                    <p><i class="fas fa-balance-scale"></i> This refund policy is incorporated into and governed by the Kali MorningStar Service Agreement.</p>
+                </div>
+            </div>
+            
+            <div class="legal-section">
+                <h2>8. Acknowledgment</h2>
+                <p>By booking services with Kali MorningStar, you acknowledge and agree:</p>
+                <ul>
+                    <li>You have read and understand this Refund Policy</li>
+                    <li>All deposits are NON-REFUNDABLE once paid</li>
+                    <li>Cancellation results in deposit forfeiture</li>
+                    <li>Deposit credit may be available for future services</li>
+                    <li>This policy is binding and enforceable</li>
+                </ul>
+                
+                <p style="text-align: center; font-style: italic; color: #aaa; margin-top: 30px;">
+                    This Refund Policy is effective immediately upon booking acceptance.
+                </p>
+            </div>
+            
+            <div class="back-buttons">
+                <a href="terms.html" class="btn-return">
+                    <i class="fas fa-file-contract"></i> View Full Terms
+                </a>
+                
+                <a href="services.html" class="btn-return btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Booking
+                </a>
+                
+                <a href="index.html" class="btn-return btn-secondary">
+                    <i class="fas fa-home"></i> Return Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Your existing footer -->
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Update last updated date
+        document.addEventListener('DOMContentLoaded', function() {
+            const lastUpdated = document.querySelector('.legal-header p:nth-child(3)');
+            if (lastUpdated) {
+                lastUpdated.textContent = `Last Updated: ${new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                })}`;
+            }
+        });
+    </script>
+</body>
+</html>

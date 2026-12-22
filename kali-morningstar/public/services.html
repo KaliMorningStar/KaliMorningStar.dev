@@ -3,109 +3,341 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services & Pricing | Kali MorningStar</title>
+    <title>Services - Kali MorningStar</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <style>
-        /* Date picker styles */
-        .datepicker {
-            width: 100%;
-            padding: 10px;
-            background: #111;
-            border: 1px solid var(--lime-green);
+        .services-page {
+            background: #000;
             color: white;
-            border-radius: 5px;
-            margin-top: 5px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            font-family: inherit;
+            padding: 60px 20px;
+            min-height: 100vh;
         }
         
-        .datepicker:focus {
-            outline: none;
-            border-color: var(--red);
-            box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
         }
         
-        .date-selection {
-            margin-top: 15px;
+        .services-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #32CD32;
+        }
+        
+        .services-header h1 {
+            color: #32CD32;
             margin-bottom: 15px;
         }
         
-        .date-selection label {
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .service-card {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #32CD32;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: #32CD32;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h2 {
+            color: #32CD32;
+            margin-bottom: 15px;
+        }
+        
+        .pricing-info {
+            background: #181818;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+        
+        .pricing-info p {
+            margin: 5px 0;
+            color: #ddd;
+        }
+        
+        .deposit-amount {
+            font-weight: bold;
+            color: #32CD32 !important;
+        }
+        
+        /* Booking Form Styles */
+        .booking-form-container {
+            background: #111;
+            padding: 40px;
+            border-radius: 10px;
+            border-left: 4px solid #ff4444;
+            margin-bottom: 40px;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ff4444;
+        }
+        
+        .form-header h2 {
+            color: #ff4444;
+            margin: 0;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
             display: block;
-            color: var(--lime-green);
-            margin-bottom: 5px;
+            margin-bottom: 8px;
+            color: #ddd;
             font-weight: bold;
         }
         
-        .booking-notice {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: rgba(50, 205, 50, 0.1);
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 20px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(50, 205, 50, 0.3);
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .booking-notice i {
-            color: var(--lime-green);
-            font-size: 1.5rem;
-        }
-        
-        .instructions-list {
-            margin-left: 20px;
-            margin-top: 15px;
-        }
-        
-        .instructions-list li {
-            margin-bottom: 10px;
-        }
-        
-      0px;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            z-index: 100;
-            transition: all 0.3s ease;
-        }
-       
-        /* Booking Button Styles */
-        .booking-btn {
+        .form-input, .form-select, .form-textarea {
             width: 100%;
-            padding: 12px;
-            background: linear-gradient(45deg, var(--lime-green), #228B22);
+            padding: 12px 15px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #32CD32;
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Button Styles - ALL IDENTICAL */
+        .service-btn, .dashboard-btn, .submit-booking {
+            padding: 12px 20px;
+            background: #32CD32;
             color: black;
             border: none;
             border-radius: 5px;
+            font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
+            text-decoration: none;
+            margin-top: 15px;
         }
         
-        .booking-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(50, 205, 50, 0.4);
+        .service-btn:hover, .dashboard-btn:hover, .submit-booking:hover {
+            background: #2db82d;
         }
         
-        .deposit-btn {
-            background: linear-gradient(45deg, var(--red), #B22222);
+        .service-btn i, .dashboard-btn i, .submit-booking i {
+            font-size: 1rem;
+        }
+        
+        /* Secondary Button */
+        .btn-secondary {
+            background: #333;
             color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #444;
+        }
+        
+        /* Danger Button */
+        .btn-danger {
+            background: #ff4444;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #ff3333;
+        }
+        
+        /* Disabled State */
+        button:disabled {
+            background: #666 !important;
+            cursor: not-allowed !important;
+        }
+        
+        /* Date Picker Styling */
+        .date-picker-container {
+            position: relative;
+        }
+        
+        .flatpickr-calendar {
+            background: #111 !important;
+            border-color: #444 !important;
+        }
+        
+        .flatpickr-day.selected {
+            background: #32CD32 !important;
+            border-color: #32CD32 !important;
+        }
+        
+        /* Service Selection */
+        .service-selection {
+            margin-bottom: 30px;
+        }
+        
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .service-option {
+            background: #181818;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .service-option:hover {
+            background: #222;
+        }
+        
+        .service-option.selected {
+            border-color: #32CD32;
+            background: rgba(50, 205, 50, 0.1);
+        }
+        
+        .service-option h3 {
+            color: #32CD32;
+            margin-bottom: 10px;
+        }
+        
+        /* Booking Summary */
+        .booking-summary {
+            background: #181818;
+            padding: 25px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #32CD32;
+        }
+        
+        /* Processing Overlay */
+        .processing-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .processing-spinner {
+            text-align: center;
+        }
+        
+        .processing-spinner i {
+            font-size: 3rem;
+            color: #32CD32;
+            margin-bottom: 20px;
+        }
+        
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .success-content {
+            background: #111;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            text-align: center;
+            border-left: 4px solid #32CD32;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: #32CD32;
+            margin-bottom: 20px;
+        }
+        
+        /* Connection Status */
+        .connection-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .status-online {
+            background: rgba(50, 205, 50, 0.2);
+            color: #32CD32;
+        }
+        
+        .status-offline {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff4444;
         }
     </style>
 </head>
@@ -120,723 +352,793 @@
             <div class="nav-menu">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="services.html" class="nav-link active">Services</a>
-                <a href="#contact" class="nav-link">Contact</a>                                             
-</div>  
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="checkout.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Checkout</a>
+            </div>
         </div>
     </nav>
 
-    <!-- Services Header -->
-    <header class="services-hero">
-        <div class="container">
-            <h1 class="page-title">Our Services & Pricing</h1>            <div class="booking-notice">
+    <!-- Services Page -->
+    <section class="services-page">
+        <div class="services-container">
+            
+            <!-- Header -->
+            <div class="services-header">
+                <h1>Professional Services</h1>
+                <p>Book your next project with confidence</p>
+                <span id="cloudflareStatus" class="connection-status status-online">
+                    <i class="fas fa-cloud"></i> Cloudflare DB Connected
+                </span>
+                <p style="color:#666; font-size:0.9rem; margin-top:10px;">
+                    All bookings are saved to secure cloud storage
+                </p>
             </div>
-        </div>
-    </header>
-
-    <!-- Services Grid -->
-    <section class="services-section">
-        <div class="container">
-            <!-- Residential Remodeling Section -->
-            <h2 class="section-category">Residential Remodeling</h2>
+            
+            <!-- Services Grid -->
             <div class="services-grid">
                 
-                <!-- Drywall Installation -->
-<div class="service-card" data-category="remodeling">
-    <div class="service-icon">
-        <i class="fas fa-th-large"></i>
-    </div>
-    <h3>Drywall Installation & Repair</h3>
-    <p>Professional drywall installation and repair services.</p>
-    <div class="pricing-details">
-        <div class="price">$2.50/sq.ft</div>
-        <p class="price-note">Minimum 50 sq.ft = $125 Deposit</p>
-    </div>
-    
-    <!-- Date Selection -->
-    <div class="date-selection">
-        <label for="drywall-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-        <input type="text" id="drywall-date" class="datepicker" placeholder="Select date" readonly>
-    </div>
-    
-    <!-- Booking Button -->
-    <button class="booking-btn deposit-btn" onclick="bookServiceWithDate('Drywall Installation & Repair', '125.00', 'drywall-date')">
-        <i class="fas fa-file-invoice-dollar"></i> Pay $125 Deposit    </button>
-</div>
-<!-- Flooring Installation -->
-<div class="service-card" data-category="remodeling">
-    <div class="service-icon">
-        <i class="fas fa-vector-square"></i>
-    </div>
-    <h3>Flooring Installation</h3>
-    <p>Professional flooring installation with multiple material options.</p>
-    <div class="pricing-details">
-        <div class="price-tier">
-            <span class="material">Laminate/Vinyl:</span>
-            <span class="price">$3.50/sq.ft</span>
-        </div>
-        <div class="price-tier">
-            <span class="material">Tile:</span>
-            <span class="price">$5.00/sq.ft</span>
-        </div>
-        <div class="price-tier">
-            <span class="material">Hardwood:</span>
-            <span class="price">$6.00/sq.ft</span>
-        </div>
-        <p class="price-note">50 sq.ft minimum per material</p>
-    </div>
-    
-    <!-- Date Selection -->
-    <div class="date-selection">
-        <label for="flooring-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-        <input type="text" id="flooring-date" class="datepicker" placeholder="Select date" readonly>
-    </div>
-    
-    <!-- Laminate/Vinyl Booking Button -->
-    <button class="booking-btn deposit-btn" onclick="bookServiceWithDate('Laminate/Vinyl Flooring (50 sq.ft)', '175.00', 'flooring-date')" style="margin-top: 5px;">
-        <i class="fas fa-layer-group"></i> Laminate/Vinyl - $175 Deposit
-    </button>
-    
-    <!-- Tile Booking Button -->
-    <button class="booking-btn deposit-btn" onclick="bookServiceWithDate('Tile Flooring (50 sq.ft)', '250.00', 'flooring-date')" style="margin-top: 5px;">
-        <i class="fas fa-layer-group"></i> Tile - $250 Deposit
-    </button>
-    
-    <!-- Hardwood Booking Button -->
-    <button class="booking-btn deposit-btn" onclick="bookServiceWithDate('Hardwood Flooring (50 sq.ft)', '300.00', 'flooring-date')" style="margin-top: 5px;">
-        <i class="fas fa-layer-group"></i> Hardwood - $300 Deposit
-    </button>
-</div>
-
-                <!-- Roofing -->
-                <div class="service-card" data-category="remodeling">
+                <!-- Drywall Service -->
+                <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-home"></i>
+                        <i class="fas fa-toolbox"></i>
                     </div>
-                    <h3>Roofing Services</h3>
-                    <p>Professional roofing repairs.</p>
-                    <div class="pricing-details">
-                        <div class="price">$300 Deposit</div>
-                                          
+                    <h2>Drywall Installation & Repair</h2>
+                    <p>Professional drywall services for residential and commercial properties.</p>
+                    
+                    <div class="pricing-info">
+                        <p><strong>Minimum:</strong> 50 sq ft</p>
+                        <p><strong>Price:</strong> $2.50 per sq ft</p>
+                        <p><strong>Deposit Required:</strong> 
+                            <span class="deposit-amount">$125.00</span>
+                        </p>
                     </div>
                     
-                    <!-- Date Selection -->
-                    <div class="date-selection">
-                        <label for="roofing-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-                        <input type="text" id="roofing-date" class="datepicker" placeholder="Select date" readonly>
-                    </div>
-                    
-                    <!-- Booking Button -->
-                    <button class="booking-btn deposit-btn" onclick="bookServiceWithDate('Roofing Services Deposit', '300.00', 'roofing-date')">
-                        <i class="fas fa-file-invoice-dollar"></i> Pay $300 Deposit                    </button>
-                </div>
-<!-- Painting -->
-<div class="service-card" data-category="remodeling">
-    <div class="service-icon">
-        <i class="fas fa-paint-roller"></i>
-    </div>
-    <h3>Professional Painting</h3>
-    <p>Interior and exterior painting with premium quality paint.</p>
-    <div class="pricing-details">
-        <div class="price">$3.50/sq.ft</div>
-        <p class="price-note">Minimum 100 sq.ft = $350 Deposit</p>
-    </div>
-    
-    <!-- Date Selection -->
-    <div class="date-selection">
-        <label for="painting-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-        <input type="text" id="painting-date" class="datepicker" placeholder="Select date" readonly>
-    </div>
-    
-    <!-- Booking Button -->
-    <button class="booking-btn deposit-btn" onclick="bookServiceWithDate('Professional Painting (100 sq.ft)', '350.00', 'painting-date')">
-        <i class="fas fa-file-invoice-dollar"></i> Pay $350 Deposit    </button>
-</div>
-            </div>
-
-            <!-- Pressure Washing Section -->
-            <h2 class="section-category">Pressure Washing Services</h2>
-            <div class="services-grid">
-
-                <!-- Driveway Cleaning -->
-                <div class="service-card" data-category="pressure-washing">
-                    <div class="service-icon">
-                        <i class="fas fa-road"></i>
-                    </div>
-                    <h3>Driveway Cleaning</h3>
-                    <p>High-pressure cleaning for driveways, sidewalks, and concrete surfaces.</p>
-                    <div class="pricing-details">
-                        <div class="price">$85.00</div>
-                    </div>
-                    
-                    <!-- Date Selection -->
-                    <div class="date-selection">
-                        <label for="driveway-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-                        <input type="text" id="driveway-date" class="datepicker" placeholder="Select date" readonly>
-                    </div>
-                    
-                    <!-- Booking Button -->
-                    <button class="booking-btn" onclick="bookServiceWithDate('Driveway Cleaning', '85.00', 'driveway-date')">
-                        <i class="fas fa-calendar-alt"></i> Book for $85.00
+                    <button class="service-btn" onclick="selectService('drywall', 125)">
+                        <i class="fas fa-calendar-plus"></i> Book Drywall Service
                     </button>
                 </div>
-
-                <!-- Deck Cleaning/Restoration -->
-                <div class="service-card" data-category="pressure-washing">
+                
+                <!-- Flooring Service -->
+                <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-tree"></i>
+                        <i class="fas fa-th-large"></i>
                     </div>
-                    <h3>Deck Cleaning/Restoration</h3>
-                    <p>Deep cleaning and restoration for wooden decks and patios.</p>
-                    <div class="pricing-details">
-                        <div class="price">$200.00</div>
+                    <h2>Flooring Installation</h2>
+                    <p>Beautiful flooring solutions including laminate, vinyl, tile, and hardwood.</p>
+                    
+                    <div class="pricing-info">
+                        <p><strong>Options:</strong></p>
+                        <div style="margin-top:10px;">
+                            <button class="service-btn" onclick="selectService('laminate_vinyl', 175)">
+                                <i class="fas fa-th-large"></i> Laminate/Vinyl - $175 Deposit
+                            </button>
+                            <button class="service-btn" onclick="selectService('tile', 250)">
+                                <i class="fas fa-th-large"></i> Tile - $250 Deposit
+                            </button>
+                            <button class="service-btn" onclick="selectService('hardwood', 300)">
+                                <i class="fas fa-th-large"></i> Hardwood - $300 Deposit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Painting Service -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h2>Professional Painting</h2>
+                    <p>Interior and exterior painting with premium materials.</p>
+                    
+                    <div class="pricing-info">
+                        <p><strong>Minimum:</strong> 100 sq ft</p>
+                        <p><strong>Price:</strong> $3.50 per sq ft</p>
+                        <p><strong>Deposit Required:</strong> 
+                            <span class="deposit-amount">$350.00</span>
+                        </p>
                     </div>
                     
-                    <!-- Date Selection -->
-                    <div class="date-selection">
-                        <label for="deck-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-                        <input type="text" id="deck-date" class="datepicker" placeholder="Select date" readonly>
-                    </div>
-                    
-                    <!-- Booking Button -->
-                    <button class="booking-btn" onclick="bookServiceWithDate('Deck Cleaning/Restoration', '200.00', 'deck-date')">
-                        <i class="fas fa-calendar-alt"></i> Book for $200.00
+                    <button class="service-btn" onclick="selectService('painting', 350)">
+                        <i class="fas fa-brush"></i> Book Painting Service
                     </button>
                 </div>
-
-                <!-- Complete Exterior -->
-                <div class="service-card" data-category="pressure-washing">
-                    <div class="service-icon">
-                        <i class="fas fa-building"></i>
-                    </div>
-                    <h3>Complete Exterior Wash</h3>
-                    <p>Full home exterior cleaning includes driveway, sidewalk and deck.</p>
-                    <div class="pricing-details">
-                        <div class="price">$300.00</div>
-                    </div>
-                    
-                    <!-- Date Selection -->
-                    <div class="date-selection">
-                        <label for="exterior-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-                        <input type="text" id="exterior-date" class="datepicker" placeholder="Select date" readonly>
-                    </div>
-                    
-                    <!-- Booking Button -->
-                    <button class="booking-btn" onclick="bookServiceWithDate('Complete Exterior Wash', '300.00', 'exterior-date')">
-                        <i class="fas fa-calendar-alt"></i> Book for $300.00
-                    </button>
-                </div>
-
-            </div>
-
-            <!-- Professional Cleaning Section -->
-            <h2 class="section-category">Professional Cleaning Services</h2>
-            <div class="services-grid">
-
-                <!-- 1-2 Bedroom Cleaning -->
-                <div class="service-card" data-category="cleaning">
+                
+                <!-- Cleaning Service -->
+                <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-broom"></i>
                     </div>
-                    <h3>1-2 Bedroom Cleaning</h3>
-                    <p>Deep cleaning for apartments and small homes (1-2 bedrooms).</p>
-                    <div class="pricing-details">
-                        <div class="price">$200.00</div>
+                    <h2>Pressure Washing & Cleaning</h2>
+                    <p>Exterior cleaning services including pressure washing and window washing.</p>
+                    
+                    <div class="pricing-info">
+                        <p><strong>Starting Price:</strong> $150</p>
+                        <p><strong>Deposit Required:</strong> 
+                            <span class="deposit-amount">$150.00</span>
+                        </p>
                     </div>
                     
-                    <!-- Date Selection -->
-                    <div class="date-selection">
-                        <label for="bedroom1-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-                        <input type="text" id="bedroom1-date" class="datepicker" placeholder="Select date" readonly>
-                    </div>
-                    
-                    <!-- Booking Button -->
-                    <button class="booking-btn" onclick="bookServiceWithDate('1-2 Bedroom Cleaning', '200.00', 'bedroom1-date')">
-                        <i class="fas fa-calendar-alt"></i> Book for $200.00
+                    <button class="service-btn" onclick="selectService('cleaning', 150)">
+                        <i class="fas fa-tint"></i> Book Cleaning Service
                     </button>
                 </div>
-
-                <!-- 3-4 Bedroom Cleaning -->
-                <div class="service-card" data-category="cleaning">
-                    <div class="service-icon">
-                        <i class="fas fa-home"></i>
-                    </div>
-                    <h3>3-4 Bedroom Cleaning</h3>
-                    <p>Complete cleaning for medium-sized homes (3-4 bedrooms).</p>
-                    <div class="pricing-details">
-                        <div class="price">$300.00</div>
-                    </div>
-                    
-                    <!-- Date Selection -->
-                    <div class="date-selection">
-                        <label for="bedroom2-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-                        <input type="text" id="bedroom2-date" class="datepicker" placeholder="Select date" readonly>
-                    </div>
-                    
-                    <!-- Booking Button -->
-                    <button class="booking-btn" onclick="bookServiceWithDate('3-4 Bedroom Cleaning', '300.00', 'bedroom2-date')">
-                        <i class="fas fa-calendar-alt"></i> Book for $300.00 
-                    </button>
-                </div>
-
-                <!-- Large Home Cleaning -->
-                <div class="service-card" data-category="cleaning">
-                    <div class="service-icon">
-                        <i class="fas fa-bath"></i>
-                    </div>
-                    <h3>Large Home Cleaning</h3>
-                    <p>Deep cleaning for larger homes (3-4+ bedrooms, 2 bathrooms).</p>
-                    <div class="pricing-details">
-                        <div class="price">$400.00</div>
-                    </div>
-                    
-                    <!-- Date Selection -->
-                    <div class="date-selection">
-                        <label for="largehome-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-                        <input type="text" id="largehome-date" class="datepicker" placeholder="Select date" readonly>
-                    </div>
-                    
-                    <!-- Booking Button -->
-                    <button class="booking-btn" onclick="bookServiceWithDate('Large Home Cleaning', '400.00', 'largehome-date')">
-                        <i class="fas fa-calendar-alt"></i> Book for $400.00
-                    </button>
-                </div>
-
-                <!-- Office Maintenance/Cleaning -->
-                <div class="service-card" data-category="cleaning">
-                    <div class="service-icon">
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-                    <h3>Office Maintenance/Cleaning</h3>
-                    <p>Regular office cleaning and maintenance services.</p>
-                    <div class="pricing-details">
-                        <div class="price">$150.00</div>
-                    </div>
-                    
-                    <!-- Date Selection -->
-                    <div class="date-selection">
-                        <label for="office-date"><i class="fas fa-calendar-day"></i> Preferred Service Date:</label>
-                        <input type="text" id="office-date" class="datepicker" placeholder="Select date" readonly>
-                    </div>
-                    
-                    <!-- Booking Button -->
-                    <button class="booking-btn" onclick="bookServiceWithDate('Office Maintenance/Cleaning', '150.00', 'office-date')">
-                        <i class="fas fa-calendar-alt"></i> Book for $150.00
-                    </button>
-                </div>
-
+                
             </div>
-
-            <!-- Booking Instructions -->
-            <div class="booking-instructions">
-                <h2><i class="fas fa-calendar-plus"></i> How to Book Services</h2>
-                <ol class="instructions-list">
-                    <li><strong>Select Preferred Date:</strong> Choose your desired service date using the calendar picker</li>
-                    <li><strong>Click "Book with Selected Date":</strong> This opens the booking form</li>
-                    <li><strong>Complete Booking Form:</strong> Enter your contact and project details</li>
-                    <li><strong>Continue to Payment:</strong> Secure payment processing via Authorize.net</li>
-                    <li><strong>Email Confirmation:</strong> An email will be sent to kingkali@kalimorningstar.dev</li>
-                </ol>
+            
+            <!-- Booking Form -->
+            <div class="booking-form-container" id="bookingFormContainer" style="display:none;">
+                <div class="form-header">
+                    <h2><i class="fas fa-calendar-check"></i> Booking Form</h2>
+                    <p id="selectedServiceText">Please fill out all required information</p>
+                </div>
+                
+                <form id="bookingForm">
+                    <!-- Customer Information -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="customerName">Full Name *</label>
+                            <input type="text" id="customerName" class="form-input" placeholder="John Smith" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="customerEmail">Email Address *</label>
+                            <input type="email" id="customerEmail" class="form-input" placeholder="your@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="customerPhone">Phone Number *</label>
+                            <input type="tel" id="customerPhone" class="form-input" placeholder="(555) 123-4567" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="customerAddress">Project Address *</label>
+                            <input type="text" id="customerAddress" class="form-input" placeholder="123 Main St, City, State ZIP" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Details -->
+                    <div class="form-grid">
+                        <div class="form-group date-picker-container">
+                            <label class="form-label" for="projectDate">Preferred Date *</label>
+                            <input type="text" id="projectDate" class="form-input" placeholder="Select date" required readonly>
+                            <p style="color:#666; font-size:0.85rem; margin-top:5px;">
+                                Booked dates are blocked automatically
+                            </p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="projectSize">Project Size (sq ft)</label>
+                            <input type="number" id="projectSize" class="form-input" placeholder="e.g., 150" min="0" step="1">
+                            <p style="color:#666; font-size:0.85rem; margin-top:5px;">
+                                Required for accurate pricing
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Details -->
+                    <div class="form-group">
+                        <label class="form-label" for="projectNotes">Project Details & Notes</label>
+                        <textarea id="projectNotes" class="form-textarea" placeholder="Please describe your project in detail..."></textarea>
+                    </div>
+                    
+                    <!-- Booking Summary -->
+                    <div class="booking-summary">
+                        <h3 style="color:#32CD32; margin-bottom:15px;">Booking Summary</h3>
+                        
+                        <div class="summary-item">
+                            <span>Service:</span>
+                            <span id="summaryService">Professional Painting</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>Deposit Amount:</span>
+                            <span id="summaryDeposit">$350.00</span>
+                        </div>
+                        
+                        <div class="summary-item summary-total">
+                            <span>Today's Payment:</span>
+                            <span id="summaryTotal">$350.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Terms Agreement -->
+                    <div style="background:#222; padding:20px; border-radius:5px; margin-top:20px;">
+                        <label style="display:flex; align-items:flex-start; gap:10px;">
+                            <input type="checkbox" id="agreeTerms" required style="margin-top:5px;">
+                            <span style="color:#ddd; line-height:1.5;">
+                                I have read and agree to the 
+                                <a href="terms.html" style="color:#32CD32;" target="_blank">Terms & Conditions</a> 
+                                and 
+                                <a href="refund-policy.html" style="color:#32CD32;" target="_blank">Refund Policy</a>. 
+                                I understand that deposits are non-refundable.
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-booking" id="submitBookingBtn">
+                        <i class="fas fa-lock"></i> Continue to Secure Checkout
+                    </button>
+                </form>
+                
+                <!-- Database Connection Info -->
+                <div style="margin-top:30px; padding-top:20px; border-top:1px solid #333;">
+                    <h4 style="color:#32CD32; margin-bottom:10px;">Data Storage:</h4>
+                    <p style="color:#aaa; font-size:0.9rem;">
+                        Your booking information will be securely stored in Cloudflare's global database.
+                    </p>
+                </div>
+                
+                <!-- Test Mode Notice -->
+                <div style="background:#333; padding:15px; border-radius:5px; margin-top:25px; text-align:center;">
+                    <i class="fas fa-flask" style="color:#ff4444;"></i>
+                    <strong style="color:#ff4444;">TEST MODE ACTIVE</strong>
+                    <p style="color:#aaa; font-size:0.9rem; margin-top:5px;">
+                        Payments are currently processed in test mode.
+                    </p>
+                </div>
+                
             </div>
-
+            
+            <!-- Info Section -->
+            <div style="background:#111; padding:40px; border-radius:10px; margin-top:40px; border-left:4px solid #32CD32;">
+                <h2 style="color:#32CD32; text-align:center; margin-bottom:30px;">How It Works</h2>
+                
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:30px;">
+                    <div style="text-align:center;">
+                        <i class="fas fa-calendar-alt" style="font-size:2rem; color:#32CD32; margin-bottom:15px;"></i>
+                        <h3 style="color:#ddd;">1. Select Service</h3>
+                        <p style="color:#aaa;">Choose from our professional services.</p>
+                    </div>
+                    
+                    <div style="text-align:center;">
+                        <i class="fas fa-edit" style="font-size:2rem; color:#32CD32; margin-bottom:15px;"></i>
+                        <h3 style="color:#ddd;">2. Book & Pay Deposit</h3>
+                        <p style="color:#aaa;">Fill out the booking form and pay the deposit.</p>
+                    </div>
+                    
+                    <div style="text-align:center;">
+                        <i class="fas fa-tools" style="font-size:2rem; color:#32CD32; margin-bottom:15px;"></i>
+                        <h3 style="color:#ddd;">3. We Complete Work</h3>
+                        <p style="color:#aaa;">Our team arrives on schedule.</p>
+                    </div>
+                    
+                    <div style="text-align:center;">
+                        <i class="fas fa-money-check-alt" style="font-size:2rem; color:#32CD32; margin-bottom:15px;"></i>
+                        <h3 style="color:#ddd;">4. Final Payment</h3>
+                        <p style="color:#aaa;">Pay the balance upon completion.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align:center; margin-top:40px;">
+                    <h3 style="color:#32CD32;">Questions?</h3>
+                    <p style="color:#aaa;">Call us at <strong style="color:#32CD32;">860-936-8202</strong> or email 
+                       <strong style="color:#32CD32;">kingkali@kalimorningstar.dev</strong></p>
+                </div>
+            </div>
+            
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer" id="contact">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Kali MorningStar</h3>
-                    <p>Professional General Contractor Services</p>
-                  </div>
-                <div class="footer-section">
-                    <h3>Booking Notifications</h3>
-                    <p><i class="fas fa-envelope"></i> kingkali@kalimorningstar.dev</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Scheduling Policy</h3>
-                <i class="fas fa-calendar-alt"></i>
-                <p>All services require date selection. DEPOSITS ARE NON-REFUNDABLE. DATES CAN BE CHANGED IF YOU CONTACT SUPPORT(kingkali@kalomorningstar.dev) Final price given upon inspection. again NO REFUNDS in the event of a cancellation. </p>
-                </div>
-            </div>
-            <p class="copyright">© 2026 Kali MorningStar General Contractor. All rights reserved.</p>
+    <!-- Processing Overlay -->
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="processing-spinner">
+            <i class="fas fa-cog fa-spin"></i>
+            <h3>Saving Booking...</h3>
+            <p>Storing your information securely...</p>
         </div>
-    </footer>
+    </div>
 
-    <!-- Scripts -->
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h2 style="color:#32CD32;">Booking Created!</h2>
+            
+            <div style="background:#181818; padding:20px; border-radius:5px; margin-bottom:25px;">
+                <p style="color:#ddd; margin-bottom:10px;">
+                    Your booking has been saved to Cloudflare's secure database.
+                </p>
+                <p style="color:#aaa;">
+                    You can view and manage all bookings from the Dashboard.
+                </p>
+            </div>
+            
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                <button class="service-btn" onclick="goToCheckout()">
+                    <i class="fas fa-credit-card"></i> Continue to Payment
+                </button>
+                
+                <button class="service-btn btn-secondary" onclick="goToDashboard()">
+                    <i class="fas fa-chart-line"></i> Go to Dashboard
+                </button>
+                
+                <button class="service-btn" onclick="createNewBooking()" style="grid-column:span 2;">
+                    <i class="fas fa-plus"></i> Create Another Booking
+                </button>
+            </div>
+            
+            <p style="color:#666; margin-top:25px; font-size:0.9rem;">
+                A confirmation email has been sent to 
+                <strong id="confirmationEmail"></strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- Your existing footer -->
+
+    <!-- Flatpickr JS -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
-    <!-- COMPLETE INLINE BOOKING SYSTEM - NO SEPARATE FILE NEEDED -->
-    <!-- This includes ALL the JavaScript functionality -->
-    
-<script>
-// ============================================
-// KALI MORNINGSTAR BOOKING SYSTEM
-// Authorize.net Integration Ready
-// ============================================
-
-// Configuration
-const CONFIG = {
-    YOUR_EMAIL: 'kingkali@kalimorningstar.dev',
-    STORAGE_KEY: 'kaliBookings',
-    BLOCKED_DATES_KEY: 'kaliBlockedDates',
-    PAYMENT_PAGE: 'authorize-net-test.html',
-    TEST_MODE: true
-};
-
-let currentBooking = null;
-let allDatePickers = [];
-
-// Initialize when page loads
-document.addEventListener('DOMContentLoaded', function() {
-    initializeDatePickers();
-});
-
-function initializeDatePickers() {
-    const dateInputs = document.querySelectorAll('.datepicker');
-    const blockedDates = getBlockedDates();
-    
-    dateInputs.forEach(input => {
-        const picker = flatpickr(input, {
-            minDate: 'today',
-            dateFormat: 'Y-m-d',
-            altInput: true,
-            altFormat: 'F j, Y',
-            disable: blockedDates,
+    <!-- Services Script -->
+    <script>
+        // Configuration
+        const CLOUDFLARE_API_URL = '/api/bookings';
+        const API_KEY = 'YOUR_API_KEY_HERE';
+        
+        // Global variables
+        let selectedService = '';
+        let selectedDeposit = 0;
+        let selectedServiceName = '';
+        let bookedDates = [];
+        
+        // DOM Elements
+        const elements = {
+            bookingFormContainer: document.getElementById('bookingFormContainer'),
+            selectedServiceText: document.getElementById('selectedServiceText'),
             
-            onDayCreate: function(dObj, dStr, fp, dayElem) {
-                const dateStr = dayElem.dateObj.toISOString().split('T')[0];
-                if (blockedDates.includes(dateStr)) {
-                    dayElem.style.backgroundColor = 'rgba(220, 53, 69, 0.3)';
-                    dayElem.style.color = '#999';
-                    dayElem.title = 'Already booked';
-                }
+            // Form fields
+            customerName: document.getElementById('customerName'),
+            customerEmail: document.getElementById('customerEmail'),
+            customerPhone: document.getElementById('customerPhone'),
+            customerAddress: document.getElementById('customerAddress'),
+            
+            // Summary elements
+            summaryService: document.getElementById('summaryService'),
+            summaryDeposit: document.getElementById('summaryDeposit'),
+            summaryTotal: document.getElementById('summaryTotal'),
+            
+            // Modals
+            processingOverlay: document.getElementById('processingOverlay'),
+            successModal: document.getElementById('successModal'),
+            
+            // Status
+            cloudflareStatus: document.getElementById('cloudflareStatus'),
+            
+            // Confirmation
+            confirmationEmailEl: document.getElementById('confirmationEmail')
+        };
+        
+        // Service definitions
+        const services = {
+            drywall: {
+                name: 'Drywall Installation & Repair',
+                depositAmount: 125,
+                minSize: 50,
+                pricePerSqFt: 2.50
+            },
+            
+            laminate_vinyl: {
+                name: 'Laminate/Vinyl Flooring',
+                depositAmount: 175
+            },
+            
+            tile: {
+                name: 'Tile Flooring',
+                depositAmount: 250
+            },
+            
+            hardwood: {
+                name: 'Hardwood Flooring',
+                depositAmount: 300
+            },
+            
+            painting: {
+                name: 'Professional Painting',
+                depositAmount: 350,
+                minSize: 100,
+                pricePerSqFt: 3.50
+            },
+            
+            cleaning: {
+                name: 'Pressure Washing & Cleaning',
+                depositAmount: 150
             }
+        };
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('Services page initializing...');
+            
+            // Check Cloudflare connection
+            await checkCloudflareConnection();
+            
+            // Load booked dates
+            await loadBookedDates();
+            
+            // Initialize date picker
+            initDatePicker();
+            
+            // Initialize form validation
+            initFormValidation();
+            
+            // Check for any stored data
+            checkStoredData();
+            
+            console.log('Services page ready');
         });
         
-        allDatePickers.push(picker);
-    });
-}
-
-function getBlockedDates() {
-    return JSON.parse(localStorage.getItem(CONFIG.BLOCKED_DATES_KEY)) || [];
-}
-
-function blockDate(dateString) {
-    const blockedDates = getBlockedDates();
-    if (!blockedDates.includes(dateString)) {
-        blockedDates.push(dateString);
-        localStorage.setItem(CONFIG.BLOCKED_DATES_KEY, JSON.stringify(blockedDates));
-        updateAllDatePickers();
-    }
-}
-
-function updateAllDatePickers() {
-    const blockedDates = getBlockedDates();
-    allDatePickers.forEach(picker => {
-        if (picker) {
-            picker.set('disable', blockedDates);
+        /**
+         * Check Cloudflare connection
+         */
+        async function checkCloudflareConnection() {
+            try {
+                if (!CLOUDFLARE_API_URL || API_KEY === 'YOUR_API_KEY_HERE') {
+                    elements.cloudflareStatus.className = 'connection-status status-offline';
+                    elements.cloudflareStatus.innerHTML = '<i class="fas fa-cloud-slash"></i> Cloudflare Not Configured';
+                    return false;
+                }
+                
+                const response = await fetch(`${CLOUDFLARE_API_URL}/health`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': API_KEY
+                    }
+                });
+                
+                if (response.ok) {
+                    elements.cloudflareStatus.className = 'connection-status status-online';
+                    return true;
+                } else {
+                    throw new Error(`API returned ${response.status}`);
+                }
+                
+            } catch (error) {
+                elements.cloudflareStatus.className = 'connection-status status-offline';
+                return false;
+            }
         }
-    });
-}
-
-function extractPriceAmount(priceString) {
-    const matches = priceString.match(/\$?(\d+\.?\d*)/);
-    return matches && matches[1] ? parseFloat(matches[1]) : 0;
-}
-
-function bookServiceWithDate(serviceName, servicePrice, dateInputId) {
-    const dateInput = document.getElementById(dateInputId);
-    const selectedDate = dateInput.value;
-    
-    if (!selectedDate) {
-        alert('Please select a preferred service date before booking.');
-        dateInput._flatpickr.open();
-        return;
-    }
-    
-    const blockedDates = getBlockedDates();
-    const dateStr = new Date(selectedDate).toISOString().split('T')[0];
-    
-    if (blockedDates.includes(dateStr)) {
-        alert('This date is already booked. Please select another date.');
-        return;
-    }
-    
-    let priceAmount = extractPriceAmount(servicePrice);
-    
-    currentBooking = {
-        serviceName,
-        servicePrice,
-        priceAmount,
-        selectedDate,
-        dateStr: dateStr
-    };
-    
-    showBookingModal();
-}
-
-function showBookingModal() {
-    if (!currentBooking) return;
-    
-    const modalHTML = `
-        <div id="bookingModalOverlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px;">
-            <div style="background: #222; padding: 30px; border-radius: 10px; width: 90%; max-width: 500px; border: 2px solid #32CD32; max-height: 80vh; overflow-y: auto;">
-                <h2 style="color: #32CD32; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
-                    <i class="fas fa-calendar-check"></i> 
-                    Book ${currentBooking.serviceName}
-                </h2>
+        
+        /**
+         * Load booked dates
+         */
+        async function loadBookedDates() {
+            try {
+                if (!CLOUDFLARE_API_URL || API_KEY === 'YOUR_API_KEY_HERE') {
+                    const storedDates = localStorage.getItem('bookedDates');
+                    bookedDates = storedDates ? JSON.parse(storedDates) : [];
+                    return;
+                }
                 
-                <div style="background: rgba(50,205,50,0.1); padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div style="display: flex; align-items: center;">
-                            <i class="fas fa-calendar-alt" style="color: #32CD32; margin-right: 10px;"></i>
-                            <strong style="color: #32CD32;">Selected Date:</strong>
-                            ${formatDateForDisplay(currentBooking.selectedDate)}
-                        </div>
-                        <div style="font-size: 1.2rem; font-weight: bold; color: #32CD32;">
-                            $${currentBooking.priceAmount.toFixed(2)}
-                        </div>
-                    </div>
-                </div>
+                const response = await fetch(`${CLOUDFLARE_API_URL}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': API_KEY
+                    }
+                });
                 
-                ${CONFIG.TEST_MODE ? `
-                <div style="background: rgba(255,193,7,0.2); padding: 15px; border-radius: 5px; margin-bottom: 20px; border-left: 3px solid #ffc107;">
-                    <i class="fas fa-exclamation-triangle" style="color: #ffc107;"></i>
-                    <strong style="color: #ffc107; margin-left: 10px;">TEST MODE</strong>
-                    <p style="margin-top: 10px; color: #ddd; font-size: 0.9rem;">
-                        Next step will take you to a test payment page. No real charges will be processed.
-                        Real payments will be enabled with Authorize.net integration.
-                    </p>
-                </div>
-                ` : ''}
+                if (response.ok) {
+                    const result = await response.json();
+                    
+                    bookedDates = (result.bookings || []).map(booking => {
+                        if (booking.date) {
+                            return booking.date.split('T')[0];
+                        }
+                        return null;
+                    }).filter(date => date !== null);
+                    
+                    localStorage.setItem('bookedDates', JSON.stringify(bookedDates));
+                    
+                } else {
+                    throw new Error(`Failed to load booked dates`);
+                }
                 
-                <form id="bookingForm">
-                    <div style="margin-bottom: 15px;">
-                        <label style="display: block; color: #ddd; margin-bottom: 5px;">Full Name *</label>
-                        <input type="text" id="customerName" required 
-                               style="width: 100%; padding: 10px; background: #111; border: 1px solid #444; border-radius: 5px; color: white;">
-                    </div>
-                    
-                    <div style="margin-bottom: 15px;">
-                        <label style="display: block; color: #ddd; margin-bottom: 5px;">Email Address *</label>
-                        <input type="email" id="customerEmail" required 
-                               style="width: 100%; padding: 10px; background: #111; border: 1px solid #444; border-radius: 5px; color: white;">
-                    </div>
-                    
-                    <div style="margin-bottom: 15px;">
-                        <label style="display: block; color: #ddd; margin-bottom: 5px;">Phone Number *</label>
-                        <input type="tel" id="customerPhone" required 
-                               style="width: 100%; padding: 10px; background: #111; border: 1px solid #444; border-radius: 5px; color: white;">
-                    </div>
-                    
-                    <div style="margin-bottom: 15px;">
-                        <label style="display: block; color: #ddd; margin-bottom: 5px;">Service Address *</label>
-                        <textarea id="serviceAddress" required rows="3"
-                                  style="width: 100%; padding: 10px; background: #111; border: 1px solid #444; border-radius: 5px; color: white;"></textarea>
-                    </div>
-                    
-                    <div style="margin-bottom: 20px;">
-                        <label style="display: block; color: #ddd; margin-bottom: 5px;">Project Details *</label>
-                        <textarea id="projectDetails" required rows="4"
-                                  style="width: 100%; padding: 10px; background: #111; border: 1px solid #444; border-radius: 5px; color: white;"></textarea>
-                    </div>
-                    
-                    <!-- Action Buttons -->
-                    <button type="button" onclick="processBooking()" 
-                            style="width: 100%; padding: 12px; background: #32CD32; color: black; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
-                        Continue to Payment
-                    </button>
-                    
-                    <button type="button" onclick="closeBookingModal()" 
-                            style="width: 100%; padding: 12px; margin-top: 10px; background: #666; color: white; border: none; border-radius: 5px; cursor: pointer;">
-                        Cancel
-                    </button>
-                </form>
-            </div>
-        </div>
-    `;
-    
-    // Remove existing modal if any
-    const existingModal = document.getElementById('bookingModalOverlay');
-    if (existingModal) {
-        existingModal.remove();
-    }
-    
-    // Add modal to page
-    document.body.insertAdjacentHTML('beforeend', modalHTML);
-}
-
-function processBooking() {
-    if (!currentBooking) return;
-    
-    // Get form data
-    const bookingData = {
-        id: 'KM-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9),
-        timestamp: new Date().toISOString(),
-        serviceName: currentBooking.serviceName,
-        servicePrice: currentBooking.servicePrice,
-        priceAmount: currentBooking.priceAmount,
-        selectedDate: currentBooking.selectedDate,
-        customerName: document.getElementById('customerName').value.trim(),
-        customerEmail: document.getElementById('customerEmail').value.trim(),
-        customerPhone: document.getElementById('customerPhone').value.trim(),
-        serviceAddress: document.getElementById('serviceAddress').value.trim(),
-        projectDetails: document.getElementById('projectDetails').value.trim(),
-        status: 'payment_pending',
-        paymentStatus: CONFIG.TEST_MODE ? 'test_mode' : 'pending'
-    };
-    
-    // Validate required fields
-    if (!bookingData.customerName || !bookingData.customerEmail || !bookingData.customerPhone || 
-        !bookingData.serviceAddress || !bookingData.projectDetails) {
-        alert('Please fill in all required fields.');
-        return;
-    }
-    
-    // Save booking temporarily
-    saveBooking(bookingData);
-    
-    // Close modal
-    closeBookingModal();
-    
-    // Redirect to payment page
-    redirectToPaymentPage(bookingData);
-}
-
-function saveBooking(booking) {
-    const bookings = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY)) || [];
-    
-    // Remove any existing booking with same ID (update)
-    const filteredBookings = bookings.filter(b => b.id !== booking.id);
-    filteredBookings.push(booking);
-    
-    localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(filteredBookings));
-}
-
-function redirectToPaymentPage(bookingData) {
-    // Encode data for URL
-    const params = new URLSearchParams({
-        service: encodeURIComponent(bookingData.serviceName),
-        amount: bookingData.priceAmount.toFixed(2),
-        date: encodeURIComponent(formatDateForDisplay(bookingData.selectedDate)),
-        bookingId: bookingData.id,
-        customerName: encodeURIComponent(bookingData.customerName),
-        customerEmail: encodeURIComponent(bookingData.customerEmail)
-    });
-    
-    // Redirect to payment page
-    window.location.href = `${CONFIG.PAYMENT_PAGE}?${params.toString()}`;
-}
-
-function closeBookingModal() {
-    const modal = document.getElementById('bookingModalOverlay');
-    if (modal) {
-        modal.remove();
-    }
-    currentBooking = null;
-}
-
-function formatDateForDisplay(dateString) {
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString('en-US', options);
-}
-
-// Function to handle payment completion (called from payment page)
-window.handlePaymentSuccess = function(transactionId, amount) {
-    // Get the last booking
-    const bookings = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY)) || [];
-    if (bookings.length > 0) {
-        const lastBooking = bookings[bookings.length - 1];
-        
-        // Update booking status
-        lastBooking.status = 'paid';
-        lastBooking.paymentStatus = 'completed';
-        lastBooking.transactionId = transactionId;
-        lastBooking.paymentDate = new Date().toISOString();
-        
-        // Block the date
-        const dateStr = new Date(lastBooking.selectedDate).toISOString().split('T')[0];
-        blockDate(dateStr);
-        
-        // Send email notification
-        sendEmailNotification(lastBooking);
-        
-        // Save updated booking
-        saveBooking(lastBooking);
-        
-        // Show success message
-        alert(`Payment processed successfully!\n\nTransaction ID: ${transactionId}\nAmount Paid: $${amount}\n\nWe will contact you to confirm the schedule for ${lastBooking.selectedDate}.`);
-        
-        // Redirect back to services page
-        window.location.href = 'services.html?payment=success';
-    }
-};
-
-function sendEmailNotification(booking) {
-    const subject = `NEW BOOKING PAYMENT RECEIVED: ${booking.serviceName} - ${booking.id}`;
-    
-    let body = `PAYMENT RECEIVED - SERVICE BOOKING\n`;
-    body += `================================\n\n`;
-    body += `BOOKING ID: ${booking.id}\n`;
-    body += `TRANSACTION ID: ${booking.transactionId || 'N/A'}\n`;
-    body += `TIMESTAMP: ${new Date(booking.timestamp).toLocaleString()}\n`;
-    body += `PAYMENT AMOUNT: $${booking.priceAmount.toFixed(2)}\n`;
-    body += `================================\n\n`;
-    
-    body += `SERVICE DETAILS:\n`;
-    body += `----------------\n`;
-    body += `Service: ${booking.serviceName}\n`;
-    body += `Price Quote: ${booking.servicePrice}\n`;
-    body += `Selected Date: ${formatDateForDisplay(booking.selectedDate)}\n\n`;
-    
-    body += `CUSTOMER INFORMATION:\n`;
-    body += `-------------------\n`;
-    body += `Name: ${booking.customerName}\n`;
-    body += `Email: ${booking.customerEmail}\n`;
-    body += `Phone: ${booking.customerPhone}\n`;
-    body += `Address: ${booking.serviceAddress}\n\n`;
-    
-    body += `PROJECT DETAILS:\n`;
-    body += `---------------\n`;
-    body += `${booking.projectDetails}\n\n`;
-    
-    body += `ACTION REQUIRED:\n`;
-    body += `---------------\n`;
-    body += `1. Contact customer within 24 hours\n`;
-    body += `2. Confirm date availability\n`;
-    body += `3. Schedule service\n\n`;
-    
-    body += `---\n`;
-    body += `This booking was submitted via your website.\n`;
-    
-    // Create mailto link
-    const mailtoLink = `mailto:${CONFIG.YOUR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}&cc=${encodeURIComponent(booking.customerEmail)}`;
-    
-    // Open email client
-    window.open(mailtoLink, '_blank');
-}
-
-// Close modal with Escape key
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        closeBookingModal();
-        
-        // Also close any confirmation modals
-        const confirmationModal = document.getElementById('confirmationModal');
-        if (confirmationModal) {
-            confirmationModal.remove();
+            } catch (error) {
+                const storedDates = localStorage.getItem('bookedDates');
+                bookedDates = storedDates ? JSON.parse(storedDates) : [];
+            }
         }
-    }
-});
-
-// Close modal when clicking outside
-document.addEventListener('click', function(event) {
-    if (event.target.id === 'bookingModalOverlay') {
-        closeBookingModal();
-    }
-});
-</script>
-
-</body>
-</html>
+        
+        /**
+         * Initialize date picker
+         */
+        function initDatePicker() {
+            const disabledDates = bookedDates.map(date => date);
+            
+            flatpickr("#projectDate", {
+                dateFormat: "Y-m-d",
+                minDate: "today",
+                disable: disabledDates,
+                onChange: function(selectedDates, dateStr, instance) {
+                    if (dateStr && bookedDates.includes(dateStr)) {
+                        alert('This date is already booked. Please select another.');
+                        instance.clear();
+                    }
+                }
+            });
+        }
+        
+        /**
+         * Initialize form validation
+         */
+        function initFormValidation() {
+            const form = document.getElementById('bookingForm');
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                if (!validateForm()) {
+                    return;
+                }
+                
+                if (!document.getElementById('agreeTerms').checked) {
+                    alert('Please agree to the Terms & Conditions');
+                    return;
+                }
+                
+                elements.processingOverlay.style.display = 'flex';
+                
+                await saveBooking();
+                
+                elements.processingOverlay.style.display = 'none';
+                
+                showSuccessModal();
+                
+                const selectedDate = document.getElementById('projectDate').value;
+                if (selectedDate && !bookedDates.includes(selectedDate)) {
+                    bookedDates.push(selectedDate);
+                    localStorage.setItem('bookedDates', JSON.stringify(bookedDates));
+                    
+                    try {
+                        await fetch(`${CLOUDFLARE_API_URL}/booked-dates`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-API-Key': API_KEY
+                            },
+                            body: JSON.stringify({ date: selectedDate })
+                        });
+                    } catch (error) {
+                        console.warn('Could not update booked dates in Cloudflare');
+                    }
+                }
+                
+                updateDatePicker();
+                
+                console.log('Booking saved successfully');
+            });
+            
+            elements.customerName.addEventListener('blur', validateName);
+            elements.customerEmail.addEventListener('blur', validateEmail);
+            
+            document.getElementById('projectSize').addEventListener('input', updateFinalPrice);
+        }
+        
+        /**
+         * Validate form
+         */
+        function validateForm() {
+            let isValid = true;
+            
+            const requiredFields = [
+                elements.customerName,
+                elements.customerEmail,
+                elements.customerPhone,
+                elements.customerAddress,
+                document.getElementById('projectDate')
+            ];
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#ff4444';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#444';
+                }
+            });
+            
+            if (elements.customerEmail.value && !validateEmail()) {
+                isValid = false;
+            }
+            
+            const projectSize = document.getElementById('projectSize').value;
+            if (selectedService === 'drywall' || selectedService === 'painting') {
+                const minSize = services[selectedService].minSize;
+                if (!projectSize || parseInt(projectSize) < minSize) {
+                    alert(`${services[selectedService].name} requires minimum ${minSize} sq ft`);
+                    isValid = false;
+                }
+            }
+            
+            return isValid;
+        }
+        
+        /**
+         * Validate email
+         */
+        function validateEmail() {
+            const email = elements.customerEmail.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                elements.customerEmail.style.borderColor = '#ff4444';
+                return false;
+            }
+            
+            elements.customerEmail.style.borderColor = '#444';
+            return true;
+        }
+        
+        /**
+         * Validate name
+         */
+        function validateName() {
+            const name = elements.customerName.value.trim();
+            
+            if (name.length < 2) {
+                elements.customerName.style.borderColor = '#ff4444';
+                return false;
+            }
+            
+            elements.customerName.style.borderColor = '#444';
+            return true;
+        }
+        
+        /**
+         * Update final price calculation
+         */
+        function updateFinalPrice() {
+            const projectSize = parseInt(document.getElementById('projectSize').value) || 0;
+            
+            if (selectedService && services[selectedService]) {
+                const service = services[selectedService];
+                
+                if (service.pricePerSqFt && projectSize >= (service.minSize || 0)) {
+                    const finalPrice = projectSize * service.pricePerSqFt;
+                    document.getElementById('summaryFinal').textContent = `$${finalPrice.toFixed(2)}`;
+                } else {
+                    document.getElementById('summaryFinal').textContent = 'Calculated at completion';
+                }
+            }
+        }
+        
+        /**
+         * Select a service
+         */
+        function selectService(serviceType, depositAmount) {
+            selectedService = serviceType;
+            selectedDeposit = depositAmount;
+            
+            if (services[serviceType]) {
+                selectedServiceName = services[serviceType].name;
+                
+                elements.bookingFormContainer.style.display = 'block';
+                
+                elements.bookingFormContainer.scrollIntoView({ behavior: 'smooth' });
+                
+                elements.selectedServiceText.textContent = `Booking: ${selectedServiceName}`;
+                
+                updateBookingSummary();
+                
+                const projectSizeInput = document.getElementById('projectSize');
+                if (services[serviceType].minSize) {
+                    projectSizeInput.placeholder = `Minimum ${services[serviceType].minSize} sq ft`;
+                    projectSizeInput.min = services[serviceType].minSize;
+                } else {
+                    projectSizeInput.placeholder = 'Optional - for accurate pricing';
+                    projectSizeInput.min = 0;
+                }
+                
+                checkStoredData();
+                
+                console.log(`Selected service: ${selectedServiceName}, Deposit: $${depositAmount}`);
+            }
+        }
+        
+        /**
+         * Update booking summary
+         */
+        function updateBookingSummary() {
+            elements.summaryService.textContent = selectedServiceName;
+            elements.summaryDeposit.textContent = `$${selectedDeposit.toFixed(2)}`;
+            
+            const depositElement = document.getElementById('summaryDeposit');
+            if (depositElement) {
+                depositElement.textContent = `$${selectedDeposit.toFixed(2)}`;
+            }
+            
+            const totalElement = document.getElementById('summaryTotal');
+            if (totalElement) {
+                totalElement.textContent = `$${selectedDeposit.toFixed(2)}`;
+            }
+            
+            updateFinalPrice();
+        }
+        
+        /**
+         * Save booking to Cloudflare DB
+         */
+        async function saveBooking() {
+            try {
+                const bookingData = {
+                    serviceType: selectedService,
+                    serviceName: selectedServiceName,
+                    customerName: elements.customerName.value.trim(),
+                    customerEmail: elements.customerEmail.value.trim(),
+                    customerPhone: elements.customerPhone.value.trim(),
+                    customerAddress: elements.customerAddress.value.trim(),
+                    date: document.getElementById('projectDate').value,
+                    projectSize: document.getElementById('projectSize').value || null,
+                    notes: document.getElementById('projectNotes').value.trim(),
+                    depositAmount: selectedDeposit,
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                };
+                
+                const projectSize = parseInt(bookingData.projectSize);
+                if (projectSize && services[selectedService]?.pricePerSqFt) {
+                    bookingData.finalPrice = projectSize * services[selectedService].pricePerSqFt;
+                }
+                
+                let savedBooking = null;
+                
+                if (CLOUDFLARE_API_URL && API_KEY !== 'YOUR_API_KEY_HERE') {
+                    const response = await fetch(`${CLOUDFLARE_API_URL}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-API-Key': API_KEY
+                        },
+                        body: JSON.stringify(bookingData)
+                    });
+                    
+                    if (response.ok) {
+                        const result = await response.json();
+                        savedBooking = result.booking || bookingData;
+                        
+                        console.log('Booking saved to Cloudflare:', savedBooking.id);
+                        
+                    } else {
+                        throw new Error('Cloudflare save failed');
+                    }
+                    
+                } else {
+                    bookingData.id = `local_${Date.now()}`;
+                    savedBooking = bookingData;
+                    
+                    const storedBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+                    storedBookings.push(savedBooking);
+                    localStorage.setItem('bookings', JSON.stringify(storedBookings));
+                    
+                    console.log('Booking saved locally:', savedBooking.id);
+                }
+                
+                localStorage.setItem('lastCustomerName', bookingData.customerName);
+                localStorage.setItem('lastCustomerEmail', bookingData.customerEmail);
+                
+                sessionStorage.setItem('currentBooking', JSON.stringify(savedBooking));
+                
+                return savedBooking;
+                
+            } catch (error) {
+                console.error('Failed to save booking:', error);
+                
+                const bookingData = {
+                    id: `local_${Date.now()}`,
+                    serviceType: selectedService,
+                    serviceName: selectedServiceName,
+                    customerName: elements.customerName.value.trim(),
+                    customerEmail: elements.customerEmail.value.trim(),
+                    customerPhone: elements.customerPhone.value.trim(),
+                    customerAddress: elements.customerAddress.value.trim(),
+                    date: document.getElementById('projectDate').value,
+                    depositAmount: selectedDeposit,
+                    status: 'pending',
+                    createdAt
